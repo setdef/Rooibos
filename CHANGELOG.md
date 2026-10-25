@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The router took the AGPL**: Rooibos is LGPL-3.0-or-later so your app can link it without sharing its own code, but the files behind `Rooibos::Router` were AGPL-3.0-or-later, so the AGPL's terms reached any app that used the router. They now take the LGPL-3.0-or-later, like the rest of the library.
+
 ### Removed
 
 ## [0.8.0] - 2026-04-19
