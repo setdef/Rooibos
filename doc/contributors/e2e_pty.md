@@ -77,6 +77,30 @@ end
 reader.kill rescue nil
 ```
 
+`PTYTestHelper#drain_pty` in `test/pty_test_helper.rb` does this for you.
+
+### 4. Wait for the App to Draw Before Sending Keys
+
+Booting a generated app takes anywhere from under a second to many seconds,
+depending on machine load. Until the app enters raw mode, the terminal's line
+discipline turns Ctrl+C into `SIGINT`, which interrupts the app while it is
+still requiring its gems. A fixed `sleep` therefore fails whenever the suite
+runs under load.
+
+Wait instead for text the app draws once it is ready, with a generous deadline:
+
+```ruby
+include PTYTestHelper
+
+reader, arrivals = drain_pty(pty_out, output_buffer)
+wait_for_pty_output(output_buffer, arrivals, "[Exit App]") # welcome screen's last row
+pty_in.write("\x03")
+```
+
+`wait_for_pty_output` fails the test with the output so far if the app exits
+first or the deadline passes. In an `ensure`, call `reap_pty_app(pid)` so a
+failing test does not leave the app running.
+
 ### 5. Set the PTY Window Size
 
 **Critical**: Ruby's `PTY.spawn` creates terminals with 0×0 dimensions by default.
@@ -143,6 +167,7 @@ specifically the `test_new_app_runs_and_exits_on_ctrl_c` method.
 | Test hangs forever | PTY buffer full | Add background reader thread |
 | `LoadError: cannot load such file` | Gem not installed globally | Run `rake install:force` |
 | Ctrl+C doesn't work | Sending SIGINT instead of byte | Write `"\x03"` to PTY |
+| `Interrupt` raised inside `require`, only under load | Ctrl+C sent before raw mode | `wait_for_pty_output` before sending keys |
 | `bundle exec rooibos run` fails | Inherits parent's Bundler | Use global `rooibos` command |
 
 ## References

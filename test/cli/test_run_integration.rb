@@ -6,6 +6,7 @@
 #++
 
 require "test_helper"
+require "pty_test_helper"
 require "open3"
 require "tmpdir"
 require "fileutils"
@@ -19,6 +20,8 @@ require "io/console"
 # Integration tests for `rooibos run` command.
 if defined?(PTY)
   class TestCLIRunIntegration < Minitest::Test
+    include PTYTestHelper
+
     def setup
       @tmpdir = Dir.mktmpdir("rooibos-run-test-")
     end
@@ -134,32 +137,22 @@ if defined?(PTY)
           pty_out, pty_in, pid = PTY.spawn("rooibos", "run", chdir: app_dir)
           pty_out.winsize = [24, 80]
 
-          reader = Thread.new do
-            loop do
-              output_buffer << pty_out.read_nonblock(4096)
-            rescue IO::WaitReadable
-              pty_out.wait_readable(0.1)
-            rescue EOFError, Errno::EIO
-              break
-            end
-          end
-
-          sleep 1.5
+          reader, arrivals = drain_pty(pty_out, output_buffer)
 
           begin
+            # The button bar is the last row drawn, so once it appears the
+            # whole first frame is in the buffer and the app is in raw mode.
+            wait_for_pty_output(output_buffer, arrivals, "[Exit App]")
+
             pty_in.sync = true
             pty_in.write("\x03")
             pty_in.flush
-          rescue Errno::EIO
-            nil
-          end
 
-          begin
-            Timeout.timeout(5) { Process.wait(pid) }
+            Timeout.timeout(30) { Process.wait(pid) }
           rescue Timeout::Error
-            Process.kill("KILL", pid)
-            Process.wait(pid)
+            flunk "App did not exit within 30 seconds after receiving Ctrl+C\nOutput:\n#{output_buffer}"
           ensure
+            reap_pty_app(pid)
             begin
               reader.kill
             rescue

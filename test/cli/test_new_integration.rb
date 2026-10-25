@@ -6,6 +6,7 @@
 #++
 
 require "test_helper"
+require "pty_test_helper"
 require "open3"
 require "tmpdir"
 require "fileutils"
@@ -14,6 +15,8 @@ require "io/console"
 # Integration tests for `rooibos new` command functionality.
 # Verifies that scaffolded applications have correct structure.
 class TestCLINewIntegration < Minitest::Test
+  include PTYTestHelper
+
   def setup
     @tmpdir = Dir.mktmpdir("rooibos-test-")
   end
@@ -173,37 +176,24 @@ class TestCLINewIntegration < Minitest::Test
 
         # Must drain PTY output buffer in background thread, otherwise the TUI
         # app blocks waiting to write to the terminal and never reads our input.
-        reader = Thread.new do
-          loop do
-            output_buffer << pty_out.read_nonblock(4096)
-          rescue IO::WaitReadable
-            pty_out.wait_readable(0.1)
-          rescue EOFError, Errno::EIO
-            break
-          end
-        end
+        reader, arrivals = drain_pty(pty_out, output_buffer)
 
-        # Give the app time to start and enter raw mode
-        sleep 1.5
-
-        # Send Ctrl+C as the actual keypress (ETX = End of Text, byte 0x03)
-        # Note: If the app exits before we write, we get Errno::EIO — that's okay.
         begin
+          # Until the app enters raw mode, the terminal turns Ctrl+C into
+          # SIGINT, which interrupts the boot instead of reaching the app.
+          # The welcome screen's button bar is drawn after raw mode is on.
+          wait_for_pty_output(output_buffer, arrivals, "[Exit App]")
+
+          # Send Ctrl+C as the actual keypress (ETX = End of Text, byte 0x03)
           pty_in.sync = true
           pty_in.write("\x03")
           pty_in.flush
-        rescue Errno::EIO
-          # App exited before we could send input — that's fine for this test
-        end
 
-        # Wait for process to exit (with timeout)
-        begin
-          _, exit_status = Timeout.timeout(5) { Process.wait2(pid) }
+          _, exit_status = Timeout.timeout(30) { Process.wait2(pid) }
         rescue Timeout::Error
-          Process.kill("KILL", pid)
-          Process.wait(pid)
-          flunk "App did not exit within 5 seconds after receiving Ctrl+C"
+          flunk "App did not exit within 30 seconds after receiving Ctrl+C\nOutput:\n#{output_buffer}"
         ensure
+          reap_pty_app(pid)
           begin
             reader.kill
           rescue
