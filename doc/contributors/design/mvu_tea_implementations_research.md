@@ -183,9 +183,15 @@ Research on Model-View-Update (MVU) / The Elm Architecture (TEA) implementations
 ### Pattern 1: Tuple Return (Most Common)
 **Frameworks**: Elm, Bubble Tea, Iced, Elmish, Hyperapp (array variant)
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 init : Flags -> (Model, Command)
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Characteristics**:
 - Returns both initial state AND initial effect/command
@@ -193,6 +199,11 @@ init : Flags -> (Model, Command)
 - **Flags/context parameter** for runtime initialization
 
 **Example (Iced - Rust)**:
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```rust
 fn new(flags: Flags) -> (MyApp, Command<Message>) {
   let initial_state = MyApp { count: flags.initial_count };
@@ -200,15 +211,22 @@ fn new(flags: Flags) -> (MyApp, Command<Message>) {
   (initial_state, initial_cmd)
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Pattern 2: Method on Model
 **Frameworks**: Bubble Tea
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```go
 func (m Model) Init() tea.Cmd {
   return fetchDataCmd()
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Characteristics**:
 - Model constructed first, then `Init()` called
@@ -218,11 +236,17 @@ func (m Model) Init() tea.Cmd {
 ### Pattern 3: Constructor/Factory
 **Frameworks**: Flutter Bloc, Android MVI, Redux, TCA
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```dart
 MyBloc() : super(InitialState()) {
   // optional: dispatch initial events
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Characteristics**:
 - Initial state in constructor parameter
@@ -232,6 +256,11 @@ MyBloc() : super(InitialState()) {
 ### Pattern 4: Property/Config Object
 **Frameworks**: Hyperapp, Meiosis
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```javascript
 app({
   init: { count: 0 },  // or [state, effect1, effect2]
@@ -239,6 +268,7 @@ app({
   update: ...
 })
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Characteristics**:
 - Declarative initialization
@@ -249,9 +279,15 @@ app({
 
 ### ✅ **Flags/Props Pattern is Proven**
 **Iced (Rust)** explicitly uses a `flags` parameter in `new()`:
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```rust
 fn new(flags: Flags) -> (State, Command) { ... }
 ```
+<!-- SPDX-SnippetEnd -->
 
 This directly supports your proposal for:
 - Root fragments: `Init.(argv:, env:)`
@@ -272,10 +308,16 @@ Hyperapp allows both:
 - `init: [state, cmd1, cmd2]` (with effects)
 
 This supports your DWIM proposal:
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Init = -> { Model.new(...) }                  # Just model
 Init = -> { [Model.new(...), some_cmd] }      # With command
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### ⚠️ **Composition is Critical**
 The OOP frameworks (Bloc, MVI, TCA) struggle with composition:
@@ -283,6 +325,11 @@ The OOP frameworks (Bloc, MVI, TCA) struggle with composition:
 - Usually rely on dependency injection or external configuration
 
 Functional MVU frameworks excel here:
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```elm
 -- Elm example
 init flags =
@@ -294,6 +341,7 @@ init flags =
     , Cmd.batch [Cmd.map Child1Msg childCmd1, Cmd.map Child2Msg childCmd2]
     )
 ```
+<!-- SPDX-SnippetEnd -->
 
 Your proposal enables this exact pattern in Ruby!
 
@@ -313,11 +361,17 @@ The static constant pattern appears to be **unique to our current implementation
 ### 1. **Adopt `Init` Callable with Flags**
 Most aligned with functional MVU tradition (Elm, Iced, Elmish).
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Init = ->(theme: :dark, env: {}) do
   [Model.new(theme: theme), nil]
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### 2. **Support Tuple Return**
 Follow Elm/Iced pattern: `[model, command]`
@@ -330,6 +384,11 @@ Like Hyperapp, support both:
 ### 4. **Fractal Composition Example**
 From Elm/Iced patterns:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 
 module Dashboard
@@ -347,10 +406,16 @@ module Dashboard
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### 5. **Runtime Integration**
 From Iced/Elm patterns:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Rooibos.run(
         fragment: App,
@@ -359,6 +424,7 @@ Rooibos.run(
 )
 # Internally calls: model, cmd = App::Init.(argv: ARGV, env: ENV)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Conclusion
 

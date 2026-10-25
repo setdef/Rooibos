@@ -33,11 +33,22 @@ After reading this guide, you will know:
 
 Schedule a one-shot delay. After `seconds` elapse, your Update receives a `Message::Timer` with the envelope you chose:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Dismiss a notification after 3 seconds
 [model.with(notification: "Deleted!"), Command.wait(3.0, :dismiss)]
 ```
+<!-- SPDX-SnippetEnd -->
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Handle the timer in Update:
 case message
@@ -45,6 +56,7 @@ in { type: :timer, envelope: :dismiss }
   model.with(notification: nil)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 `Message::Timer` has two members:
 
@@ -58,10 +70,16 @@ end
 
 Alias for `Command.wait`. Use `tick` when the name better fits your intent (e.g. animation loops, periodic polling, heartbeats):
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Animation loop: advance frame every 100ms
 [model.with(frame: next_frame), Command.tick(0.1, :animate)]
 ```
+<!-- SPDX-SnippetEnd -->
 
 Re-issue the tick in your Update to create a repeating loop. Because your Update controls the re-issue, it can also change the interval or stop the loop entirely.
 
@@ -77,17 +95,28 @@ Apps that display the time, throttle refreshes, or show "last updated 30 seconds
 
 `Command.clock` solves this. It works like `tick`, but the resulting message carries the current time instead of the elapsed duration.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Init = -> {
   model = Model.new(current_time: nil, last_refresh: nil)
   [model, Command.clock(1, :clock)]
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 The first argument is the delay in seconds. The second is the envelope, used to identify the clock in your Update.
 
 Your Update receives a `Message::Clock`:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 case message
 in { type: :clock, envelope: :clock, time: }
@@ -96,6 +125,7 @@ in { type: :clock, envelope: :clock, time: }
    Command.clock(1, :clock)]  # re-issue for next tick
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 `Message::Clock` has two members:
 
@@ -120,6 +150,11 @@ Use `tick` when you care about duration. Use `clock` when you care about the tim
 
 A file browser that shows how long ago the selected file was modified:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 require "action_view"
 
@@ -136,6 +171,7 @@ View = ->(model, tui) {
   tui.paragraph(text: "Modified #{ago} ago")
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 The time arrives as data in the message. View reads it from the model. No side effects in either function.
 
@@ -151,23 +187,40 @@ The time arrives as data in the message. View reads it from the model. No side e
 
 The last argument is always the envelope. Everything before it maps to `Random`:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Command.random(:shuffle_files)
 ```
+<!-- SPDX-SnippetEnd -->
 
 The runtime generates the value and sends a `Message::Random`:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 case message
 in { type: :random, envelope: :shuffle_files, value: }
   model.with(sort_seed: value)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Matching Ruby's `Random` API
 
 Without a leading symbol, `Command.random` calls `Random#rand`. The arguments before the envelope are passed through:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # rand → Float 0.0..1.0
 Command.random(:spawn_chance)
@@ -181,6 +234,7 @@ Command.random(1..6, :roll_die)
 # rand(float_range) → Float in range
 Command.random(5.0..9.0, :x_position)
 ```
+<!-- SPDX-SnippetEnd -->
 
 These return a `Message::Random` with two members:
 
@@ -192,6 +246,11 @@ These return a `Message::Random` with two members:
 
 With a leading symbol, `Command.random` calls that method on `Random` instead. This works like `public_send`:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # bytes(n) → String of n random bytes
 Command.random(:bytes, 16, :raw_key)
@@ -205,6 +264,7 @@ Command.random(:seed, :current_seed)
 # new_seed → Integer (fresh seed value)
 Command.random(:new_seed, :fresh_seed)
 ```
+<!-- SPDX-SnippetEnd -->
 
 `Random#rand` never takes a symbol as its first argument, so there is no ambiguity. A leading symbol is always a method name.
 
@@ -214,6 +274,11 @@ All variants return `Message::Random`.
 
 Random commands are testable because you construct the message directly:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 def test_deal_card
   message = Message::Random.new(envelope: :deal_card, value: 7)
@@ -222,6 +287,7 @@ def test_deal_card
   assert_equal DECK[7], new_model.hand.last
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 No `srand`. No mocking. Build the message with the value you want, assert what Update does with it.
 

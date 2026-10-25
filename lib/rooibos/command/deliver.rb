@@ -21,22 +21,54 @@ module Rooibos
     # === Example
     #
     # Define a message type:
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   class CacheLoaded < Data.define(:envelope, :data)
     #     include Rooibos::Message::Predicates
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # Send from Update:
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   in { type: :key, code: "f" }
     #     cache = load_yaml_cache("auth")
     #     Command.deliver(CacheLoaded.new(envelope: :auth, data: cache))
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # Receive in Update:
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   in { type: :cache_loaded, envelope: :auth, data: }
     #     model.with(auth: data)
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # Or use predicates:
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   elsif message.cache_loaded? and message.auth
     #     model.with(auth: message.data)
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     class Deliver < Data.define(:message)
       include Custom

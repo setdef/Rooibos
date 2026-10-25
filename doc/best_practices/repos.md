@@ -54,6 +54,11 @@ Fetched
 Fetch
 : The command that performs the work. Includes [`Rooibos::Command::Custom`](../../lib/rooibos/command/custom.rb).
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module RemoteFiles
   class Record < Data.define(:name, :path, :size_bytes, :modified_at, :kind, :owner)
@@ -86,9 +91,15 @@ module RemoteFiles
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Fetch doesn't have to be a custom command. If your data comes from a REST API, use a built-in command instead:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module RemoteFiles
   Fetch = Rooibos::Command.http(:get, "https://api.example.com/files", :remote_files,
@@ -101,6 +112,7 @@ module RemoteFiles
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 The triplet structure stays the same. Only the Fetch implementation changes.
 
@@ -120,6 +132,11 @@ A mutation repo is a module containing two classes:
 
 The naming convention: the message is the past tense of the command. `Delete` → `Deleted`. `Mount` → `Mounted`. `ChangeOwner` → `OwnerChanged`.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module RemoteFiles
   class Deleted < Data.define(:succeeded_paths)
@@ -142,6 +159,7 @@ module RemoteFiles
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Mutation repos don't define a Record. They change the outside world and report what happened. Include enough information in the message for the message receiver to react: which items changed, whether the operation succeeded, what the new state is.
 
@@ -149,6 +167,11 @@ Mutation repos don't define a Record. They change the outside world and report w
 
 A single domain module can have both reads and mutations. Each operation lives in its own file:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # repos/remote_files/fetch.rb   — RemoteFiles::Record, ::Fetched, ::Fetch
 # repos/remote_files/delete.rb  — RemoteFiles::Delete, ::Deleted
@@ -156,6 +179,7 @@ A single domain module can have both reads and mutations. Each operation lives i
 # repos/remote_drives/fetch.rb  — RemoteDrives::Record, ::Fetched, ::Fetch
 # repos/remote_drives/mount.rb  — RemoteDrives::Mount, ::Mounted
 ```
+<!-- SPDX-SnippetEnd -->
 
 Ruby's open modules let each file contribute to the same `RemoteFiles` and `RemoteDrives` modules. The module name is the **noun** (what you're operating on). The class names are the **verbs** (what you do to it).
 
@@ -173,6 +197,11 @@ The pattern scales to any external system: REST APIs, databases, file systems, h
 
 Records are immutable data, but they can have methods. Add domain logic directly:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 class Record < Data.define(:name, :path, :size_bytes, :modified_at, :kind, :owner)
   def directory? = kind == :directory
@@ -191,6 +220,7 @@ class Record < Data.define(:name, :path, :size_bytes, :modified_at, :kind, :owne
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 The Record knows how to format and compute its own values. Views call `entry.formatted_size` instead of reimplementing the logic.
 
@@ -204,6 +234,11 @@ Records
 Models
 : Your application's internal state. Which tab is active. Whether data is loading. What the user selected. You evolve a Model with `with` in your Update function.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Record — external fact, read-only
 RemoteFiles::Record.new(name: "notes.txt", size_bytes: 1024, ...)
@@ -213,6 +248,7 @@ entry.formatted_size  # "1 KB"
 model = Model.new(loading: true, entries: [], ...)
 model.with(loading: false, entries: fetched_entries)
 ```
+<!-- SPDX-SnippetEnd -->
 
 A Record answers "what does the world look like?" A Model answers "what is my app doing right now?" Records are defined in repos. Models are defined in fragments. Your Model stores Record instances as properties (`Model.new(entries: [Record.new(...), ...])`), but the two types serve different purposes.
 
@@ -220,6 +256,11 @@ A Record answers "what does the world look like?" A Model answers "what is my ap
 
 Repos that serve as initial state define an `EMPTY` constant on the Record class:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 class Record < Data.define(:hostname, :os, :disk_total, :disk_free, :uptime_days)
   EMPTY = Ractor.make_shareable(
@@ -228,6 +269,7 @@ class Record < Data.define(:hostname, :os, :disk_total, :disk_free, :uptime_days
   )
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Use `ServerInfo::Record::EMPTY` for initial model state. This keeps skeleton and loading values close to the data shape that defines them.
 
@@ -235,6 +277,11 @@ Use `ServerInfo::Record::EMPTY` for initial model state. This keeps skeleton and
 
 Name your Fetched fields to match your Model fields:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Repo
 class Fetched < Data.define(:entries, :total_size)
@@ -242,6 +289,7 @@ class Fetched < Data.define(:entries, :total_size)
 # Fragment model
 Model = Data.define(:loading, :table, :entries, :total_size)
 ```
+<!-- SPDX-SnippetEnd -->
 
 When names match, the wiring in your Update is a simple splat. See below.
 
@@ -255,23 +303,40 @@ Repos use existing Rooibos primitives. No special framework support is needed. T
 
 Return the Fetch command from Init alongside your initial model:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Init = -> {
   [Ractor.make_shareable(Model.new(loading: true, entries: [], total_size: 0)),
     RemoteFiles::Fetch.new(path: '/')]
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 The runtime executes the command. When the result arrives, your Update handles it:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_instances_of RemoteFiles::Fetched, ->(message, model) {
   model.with(loading: false, **message.to_h)
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 When your Fetched fields match your Model fields, `**message.to_h` maps them automatically. For complex cases, write the mapping explicitly:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_instances_of RemoteFiles::Fetched, ->(message, model) {
   new_table = model.table.with(row_ids: message.entries.map(&:path))
@@ -281,25 +346,38 @@ receive_instances_of RemoteFiles::Fetched, ->(message, model) {
              total_size: message.total_size)
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Mutations: Issuing Commands
 
 Mutations are triggered by user actions, not Init. Issue the command from a handler:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :d, lambda { |_, model|
   [model, RemoteFiles::Delete.new(paths: [model.selected_path])]
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 Handle the result with any [Router DSL family](../scaling_up/message_routing.md#the-three-families) — `receive`, `observe`, `forward`, or a combination. A common pattern is to re-fetch data after a mutation and deselect affected rows:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 observe_instances_of RemoteFiles::Deleted, lambda { |_, model|
   RemoteFiles::Fetch.new(path: model.current_path)
 }
 forward_instances_of RemoteFiles::Deleted, to: :list, as: :deselect
 ```
+<!-- SPDX-SnippetEnd -->
 
 Here `observe` triggers a refresh (the data changed, fetch it again) and `forward` tells the list to deselect the affected rows. Both run because `observe` doesn't consume the message.
 
@@ -307,17 +385,28 @@ Here `observe` triggers a refresh (the data changed, fetch it again) and `forwar
 
 The framework doesn't know when to refresh data. That decision belongs to your application. Any fragment can issue Fetch commands: on a timer tick, after a mutation, on navigation, or when the user explicitly requests a refresh:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Re-fetch the active screen's data on a timer tick
 receive_instances_of TimerTick, ->(message, model) {
   RemoteFiles::Fetch.new(path: model.current_path)
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 The result flows back through your Router-generated Update to the fragment's `receive_instances_of` handler.
 
 ### Complete Fragment
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Files
   include Rooibos::Router
@@ -343,6 +432,7 @@ module Files
   Update = from_router
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ---
 
@@ -350,6 +440,11 @@ end
 
 Repos live in a `repos/` directory. Each domain module gets its own subdirectory. Each operation gets its own file:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 app/
   repos/
@@ -367,6 +462,7 @@ app/
     dashboard.rb            # handles ServerInfo::Fetched
   root.rb
 ```
+<!-- SPDX-SnippetEnd -->
 
 When a fragment and a repo share a name (like Volumes), Ruby's open modules let both files contribute to the same module. The repo files define Record, Fetched, Fetch, and mutation pairs. The fragment file defines Model, Init, View, and Update.
 

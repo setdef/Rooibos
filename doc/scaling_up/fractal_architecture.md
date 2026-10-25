@@ -43,6 +43,11 @@ The parent composes these together. It's turtles all the way down — or all the
 
 A fragment is any module with `Model`, `Init`, `Update`, and `View`:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module PreviewPane
   PaneContent = Data.define(:content, :scroll_position)
@@ -67,6 +72,7 @@ module PreviewPane
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 This fragment knows nothing about its parent. It receives messages, updates its model, renders its view. That's it.
 
@@ -76,6 +82,11 @@ This fragment knows nothing about its parent. It receives messages, updates its 
 
 The parent's Model holds child models as fields:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module FileBrowser
   # Parent model contains child models
@@ -90,6 +101,7 @@ module FileBrowser
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Each child model is independent. The parent just holds references.
 
@@ -99,6 +111,11 @@ Each child model is independent. The parent just holds references.
 
 Instead of writing dispatch logic manually, use the Router DSL:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module FileBrowser
   include Rooibos::Router
@@ -133,6 +150,7 @@ module FileBrowser
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 The Router:
 1. Maps keys to semantic actions
@@ -150,6 +168,11 @@ Sometimes an outer fragment needs to inject its own widgets *between* parts of a
 
 In this case, the outer fragment pre-renders a widget and passes it as an argument to the inner fragment's View:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module FileBrowser
   View = -> (model, tui) {
@@ -167,9 +190,15 @@ module FileBrowser
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 The inner fragment receives the pre-rendered widget and places it within its own layout:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module PanelLayout
   View = -> (model, tui, header_slot) {
@@ -188,6 +217,7 @@ module PanelLayout
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 PanelLayout doesn't know what `header_slot` is. It could be a path bar, a breadcrumb trail, or an empty widget. The outer fragment decides; the inner fragment just places it.
 
@@ -201,6 +231,11 @@ If you know Ember, this is `{{yield}}`. If you know React, it's the `children` p
 
 For full control, write the dispatch logic yourself:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Update = -> (message, model) {
   case message
@@ -223,6 +258,7 @@ Update = -> (message, model) {
   end
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 Each child Update receives only its model slice. The parent merges the new child model back using `model.with(...)`.
 

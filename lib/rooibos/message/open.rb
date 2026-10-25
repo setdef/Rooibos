@@ -14,10 +14,18 @@ module Rooibos
     #
     # === Pattern Matching
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case message
     #   in { type: :open, envelope: path }
     #     model.with(status: "Opened #{path}")
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     class Open < Data.define(:envelope)
       include Predicates

@@ -22,12 +22,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case msg
     #   in { type: :clock, envelope: :refresh, time: }
     #     [model.with(last_refresh: time), Command.clock(1, :refresh)]
     #   in { type: :clock, envelope: :display, time: }
     #     model.with(current_time: time.utc.to_s)
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     class Clock < Data.define(:envelope, :time)
       include Predicates

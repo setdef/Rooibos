@@ -26,21 +26,37 @@ module Rooibos
     #
     # === Example: Dice roll
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def update(msg, model)
     #     case msg
     #     in { type: :random, envelope: :roll, value: }
     #       model.with(die_face: value)
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # === Example: Random float
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def update(msg, model)
     #     case msg
     #     in { type: :random, envelope: :spawn_chance, value: }
     #       model.with(should_spawn: value < 0.3)
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Random < Data.define(:args, :envelope)
       include Custom
 

@@ -13,18 +13,30 @@
 
 Scrollbar widgets in RatatuiRuby render as overlays on the same area as content:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # In RatatuiRuby (imperative)
 frame.render_widget(paragraph, frame.area)
 frame.render_widget(scrollbar, frame.area)  # Overlays on right edge
 ```
+<!-- SPDX-SnippetEnd -->
 
 In Rooibos MVU, View returns a widget tree. The runtime renders all widgets sequentially. When a scrollbar is added as a sibling to a list inside a block:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # In Rooibos (MVU)
 tui.block(children: [list, scrollbar])
 ```
+<!-- SPDX-SnippetEnd -->
 
 The scrollbar renders **inside** the content area, not **on** the border. It also inherits layout properties (takes up width, changes sibling positioning).
 
@@ -42,9 +54,15 @@ The scrollbar renders **inside** the content area, not **on** the border. It als
 
 A dedicated overlay widget that renders children on top of each other:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 tui.overlay(base: list, overlay: scrollbar)
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Problem:** Would need to track which child gets which area and handle z-ordering.
 
@@ -52,12 +70,18 @@ tui.overlay(base: list, overlay: scrollbar)
 
 Add scrollbar support directly to Block:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 tui.block(
   children: [list],
   scrollbar: { content_length: 100, position: 10 }
 )
 ```
+<!-- SPDX-SnippetEnd -->
 
 The Block would render its children, then overlay the scrollbar on the right border.
 
@@ -74,6 +98,11 @@ The Block would render its children, then overlay the scrollbar on the right bor
 
 Users implement scrollbar rendering in a custom widget that has frame access:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 class ScrollableList
   def render(area)
@@ -81,6 +110,7 @@ class ScrollableList
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Problem:** Breaks the pure View pattern. Custom widgets are RatatuiRuby-level, not MVU-level. Duplicates logic from Scrollbar.
 
@@ -88,6 +118,11 @@ end
 
 Pass the frame to View, so it can call `render_widget` for overlay positioning.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module MyFragment
   View = -> (model, tui, frame) {
@@ -98,6 +133,7 @@ module MyFragment
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Problem:** Breaks the pure View-as-returned-tree pattern.
 

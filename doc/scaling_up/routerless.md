@@ -30,6 +30,11 @@ Write your own Update functions. Handle inward dispatch with pattern matching. H
 
 All patterns use the same 7-fragment dashboard from [Simple Apps Don't Need Fragments](fragmentless.md):
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Root
 ├── Left Panel
@@ -39,6 +44,7 @@ Root
     ├── Right Top
     └── Right Bottom
 ```
+<!-- SPDX-SnippetEnd -->
 
 We show **data flowing both directions**:
 - **Inward**: Outer fragment passes messages/data to nested fragments
@@ -61,6 +67,11 @@ Each of the 7 fragments has its own counter. Keyboard events arrive at Root's Up
 - `3` → Right Top's counter
 - `4` → Right Bottom's counter
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Shared structures (used by all patterns)
 module Leaf
@@ -126,6 +137,7 @@ module Root
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 **The key insight**: All keyboard events arrive at `Root::Update`. Root decides where to dispatch them:
 - `Enter` → Root handles directly
@@ -144,6 +156,11 @@ Nested Update returns a 3-tuple: `[model, command, outward_message]`. Outer frag
 
 ### Leaf
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Leaf
   Model = Data.define(:count)
@@ -172,9 +189,15 @@ module Leaf
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Panel
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Panel
   Model = Data.define(:top_leaf, :bottom_leaf, :name, :count, :nested_resets)
@@ -238,9 +261,15 @@ module Panel
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Root
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Root
   Model = Data.define(:left_panel, :right_panel, :count, :total_resets, :milestones)
@@ -297,9 +326,15 @@ module Root
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Data Flow
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Inward: User presses '1'
         → Runtime delivers keyboard message to Root::Update
@@ -315,6 +350,7 @@ Outward (at 10): Leaf returns [model, nil, OutwardMessage::Reached10]
                  → Panel increments nested_resets, returns [model, nil, OutwardMessage::LeafReset]
                  → Root increments total_resets
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Trade-offs
 
@@ -334,6 +370,11 @@ Nested Update returns `Command.bubble(message)`. Outer fragment manually checks 
 
 ### Message Types
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 class Milestone < Data.define(:envelope, :count)
   include Rooibos::Message::Predicates
@@ -347,9 +388,15 @@ class PanelReset < Data.define(:envelope, :count)
   include Rooibos::Message::Predicates
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Leaf
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Leaf
   Model = Data.define(:name, :count)
@@ -371,9 +418,15 @@ module Leaf
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Panel
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Panel
   Model = Data.define(:top_leaf, :bottom_leaf, :name, :count, :nested_resets)
@@ -425,9 +478,15 @@ module Panel
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Root
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Root
   Model = Data.define(:left_panel, :right_panel, :count, :total_resets, :milestones)
@@ -483,9 +542,15 @@ module Root
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Data Flow
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Inward: User presses '1'
         → Runtime delivers keyboard message to Root::Update
@@ -501,6 +566,7 @@ Outward (at 10): Leaf returns [model, Rooibos::Command.bubble(LeafReset)]
                  → Panel's return_value_from observes it, increments nested_resets, re-bubbles
                  → Root's dispatch_to_panel extracts message, increments total_resets
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Trade-offs
 
@@ -520,6 +586,11 @@ Nested returns `Command.deliver(message)`. Runtime dispatches message directly t
 
 ### Message Types
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 class Milestone < Data.define(:envelope, :count)
   include Rooibos::Message::Predicates
@@ -533,9 +604,15 @@ class PanelReset < Data.define(:envelope, :count)
   include Rooibos::Message::Predicates
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Leaf
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Leaf
   Model = Data.define(:count, :name)
@@ -559,9 +636,15 @@ module Leaf
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Panel
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Panel
   Model = Data.define(:top_leaf, :bottom_leaf, :name, :count)
@@ -596,9 +679,15 @@ module Panel
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Root
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Root
   Model = Data.define(:left_panel, :right_panel, :count, :total_resets, :milestones)
@@ -647,9 +736,15 @@ module Root
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Data Flow
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Inward: User presses '1'
         → Runtime delivers keyboard message to Root::Update
@@ -665,6 +760,7 @@ Outward (at 10): Leaf returns [model, Rooibos::Command.deliver(LeafReset.new(...
                  → Runtime executes command, delivers LeafReset to Root::Update
                  → Root matches message.leaf_reset?, increments total_resets
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Trade-offs
 
@@ -686,6 +782,11 @@ Outer fragment calls nested Update and directly observes the result. No special 
 
 ### Leaf
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Leaf
   Model = Data.define(:count, :just_milestone, :just_reset)
@@ -710,9 +811,15 @@ module Leaf
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Panel
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Panel
   Model = Data.define(:top_leaf, :bottom_leaf, :name, :count, :just_milestone, :just_reset, :nested_resets, :last_leaf_event)
@@ -767,9 +874,15 @@ module Panel
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Root
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Root
   Model = Data.define(:left_panel, :right_panel, :count, :total_resets, :milestones)
@@ -843,6 +956,7 @@ module Root
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Trade-offs
 
@@ -862,6 +976,11 @@ Outer fragment dispatches, then checks nested model for state changes. The "Ruby
 
 ### Leaf
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Leaf
   Model = Data.define(:count)
@@ -893,9 +1012,15 @@ module Leaf
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Panel
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Panel
   Model = Data.define(:top_leaf, :bottom_leaf, :name, :count, :nested_resets)
@@ -965,9 +1090,15 @@ module Panel
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Root
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module Root
   Model = Data.define(:left_panel, :right_panel, :count, :total_resets, :milestones)
@@ -1026,9 +1157,15 @@ module Root
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Data Flow
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Inward: User presses '1'
         → Runtime delivers keyboard message to Root::Update
@@ -1044,6 +1181,7 @@ Outward (at 10): Panel compares old_leaf vs new_leaf using Leaf.just_reset?
                  → Root compares old_panel vs new_panel using Panel.any_leaf_reset?
                  → Root increments total_resets
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Trade-offs
 
@@ -1102,6 +1240,11 @@ Outward (at 10): Panel compares old_leaf vs new_leaf using Leaf.just_reset?
 
 You can mix patterns! Use OutwardMessage for reusable library fragments, state inspection for app-specific ones:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module MyApp
   Update = -> (message, model) {
@@ -1122,6 +1265,7 @@ module MyApp
   }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ---
 

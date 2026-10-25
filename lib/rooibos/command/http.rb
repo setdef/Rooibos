@@ -31,6 +31,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   Command.http(:get, "/api/users", :users)
     #   Command.http(get: "/api/users", envelope: :users)
@@ -48,6 +53,9 @@ module Rooibos
     #       model.with(error:)
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Http < Data.define(:method, :url, :envelope, :headers, :body, :timeout, :parser)
       include Custom
 

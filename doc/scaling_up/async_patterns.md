@@ -32,9 +32,15 @@ Second, the runtime polls for a terminal event from RatatuiRuby. It waits briefl
 
 Third, the runtime decides whether to call Update with the polled event. Key presses, mouse clicks, resizes, and focus changes always reach Update. `None` events are dropped by default, but applications that need per-frame updates can opt in:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Rooibos.run(MyApp, fps: 60, update_every_frame: true)
 ```
+<!-- SPDX-SnippetEnd -->
 
 With `update_every_frame: true`, every event reaches Update, including `None`. Without it, idle frames skip Update entirely. View still renders either way.
 
@@ -44,9 +50,15 @@ Fourth, the runtime checks the message queue for completed commands. Timer compl
 
 Two parameters control the render loop, both set at startup:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Rooibos.run(MyApp, fps: 60, update_every_frame: false)  # defaults
 ```
+<!-- SPDX-SnippetEnd -->
 
 `fps` controls how long the runtime waits for a terminal event in each frame. At 60 fps, the runtime waits up to about 16 milliseconds before moving on. A higher value feels more responsive but uses more CPU while idle. A lower value saves resources but may look choppy during animations.
 
@@ -75,10 +87,16 @@ Each frame polls exactly one terminal event. The type determines what happens.
 
 `None` events, when enabled, are useful for smooth animations, physics simulations, or any state that changes continuously:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :none,
   ->(_, model) { model.with(frame: model.frame + 1) }
 ```
+<!-- SPDX-SnippetEnd -->
 
 > **Warning**: With `update_every_frame: true`, Update runs at the frame rate even when idle. If your Update or any fragment reachable via `otherwise` performs I/O or expensive work, it will execute on every idle frame. Keep Update pure and fast.
 

@@ -17,6 +17,11 @@ After reading this guide, you will know:
 
 RatatuiRuby offers two widget rendering modes: stateless (`render_widget`) and stateful (`render_stateful_widget`). Stateful widgets accept a mutable state object during render, updating scroll offsets and clamping selections based on viewport size.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Stateful approach (imperative, inside draw block)
 RatatuiRuby.draw do |frame|
@@ -24,6 +29,7 @@ RatatuiRuby.draw do |frame|
   # @list_state is mutated during render
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Problem
 
@@ -53,6 +59,11 @@ Stateful widgets perform two render-time operations:
 
 If `selected >= items.length`, clamp to the last item:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # In Update, after any selection change
 def clamp_selection(model)
@@ -64,11 +75,17 @@ def clamp_selection(model)
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### 2. Scroll Offset Calculation
 
 Compute which item should be at the top of the visible window:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # In Update, after selection or viewport changes
 def calculate_offset(model)
@@ -89,6 +106,7 @@ def calculate_offset(model)
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ---
 
@@ -98,6 +116,11 @@ Your Model stores the terminal dimensions. Query them in `Init` and update on `R
 
 ### Init
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Init = -> {
   [
@@ -111,9 +134,15 @@ Init = -> {
   ]
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Update
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Update = ->(model, message) {
   case message
@@ -129,9 +158,15 @@ Update = ->(model, message) {
   end
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### View
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 View = ->(model, tui) {
   visible_items = model.items[model.offset, model.viewport.height] || []
@@ -150,6 +185,7 @@ View = ->(model, tui) {
   list
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ---
 
@@ -159,6 +195,11 @@ View = ->(model, tui) {
 
 All state changes happen in Update. Test your logic without rendering:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 def test_selection_clamps_to_bounds
   viewport = RatatuiRuby::Layout::Rect.new(x: 0, y: 0, width: 80, height: 10)
@@ -167,6 +208,7 @@ def test_selection_clamps_to_bounds
   assert_equal 1, result.selected
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Predictable Rendering
 

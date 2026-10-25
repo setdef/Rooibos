@@ -87,6 +87,11 @@ Rooibos and RatatuiRuby have **complementary responsibilities**. Avoid duplicati
 | **Index** | 1 | ~1.4KB | Clear navigation with section headers |
 
 **Structure:**
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 doc/
 ├── index.md                 # Navigation hub
@@ -108,6 +113,7 @@ doc/
 └── contributors/
     └── ... (15 files)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Rooibos Documentation (Current State)
 
@@ -119,6 +125,11 @@ doc/
 | **Index** | 1 | ~0.8KB | Minimal navigation |
 
 **Structure:**
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 doc/
 ├── index.md                 # Minimal, links 2 concept docs
@@ -137,6 +148,7 @@ doc/
     └── WIP/
         └── ...
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### The Inversion Problem
 
@@ -162,6 +174,11 @@ I examined the actual source files for all three frameworks. Here's what I found
 **Scale**: 80 markdown files, ~2.5MB total
 
 **ToC Structure** (`documents.yaml`):
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Start Here
   └── Getting Started with Rails (100KB, 3221 lines!)
@@ -180,6 +197,7 @@ Contributing (4 guides)
 Policies
 Release Notes (19 versions!)
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Key Patterns**:
 1. **Massive "Getting Started"**: 3221 lines, covers everything from install to deployment
@@ -194,6 +212,11 @@ Release Notes (19 versions!)
 **Scale**: 8 subdirectories, ~70 files
 
 **Directory Structure**:
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 introduction.md (12KB)
 quick-start.md (15KB)
@@ -209,6 +232,7 @@ typescript/ (3 files)
 best-practices/ (4 files)
 extras/ (15 files)
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Key Patterns**:
 1. **API Preference Toggle**: Every page has Options API vs Composition API versions
@@ -224,6 +248,11 @@ extras/ (15 files)
 **Scale**: 23 sections, ~150 files, `pages.yml` defines structure
 
 **ToC Structure** (`pages.yml`):
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```yaml
 Introduction
   └── Guides and Tutorials
@@ -249,6 +278,7 @@ Build Tooling, Ember Inspector (12 pages), Code Editors
 --- Additional Resources ---
 Upgrading, Contributing, Glossary
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Key Patterns**:
 1. **Section headings** in ToC: `is_heading: true` creates visual groupings
@@ -306,6 +336,11 @@ From reading **12 docs** across all three frameworks (Vue's quick-start, watcher
 
 ### Proposed Structure (47 files, ~380KB total)
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 doc/
 ├── index.md                         # Navigation hub with audience paths (~5KB)
@@ -390,6 +425,7 @@ doc/
 └── contributors/                    # KEEP existing excellent docs
     └── ...
 ```
+<!-- SPDX-SnippetEnd -->
 
 **File count**: 65 files  
 **Target size**: ~520KB (avg ~8KB per file)

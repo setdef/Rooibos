@@ -21,6 +21,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   Update = ->(message, model) {
     #     case message
     #     in { type: :canceled, command: }
@@ -31,6 +36,9 @@ module Rooibos
     #       model
     #     end
     #   }
+    #--
+    # SPDX-SnippetEnd
+    #++
     Canceled = Data.define(:command) do
       include Predicates
 

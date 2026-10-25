@@ -39,6 +39,11 @@ Seven counters. Keyboard controls. Two thresholds:
 - **Count hits 5:** Track a milestone at Root
 - **Count hits 10:** Reset the counter and track the reset at the parent
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Root
 ├── Left Panel
@@ -48,6 +53,7 @@ Root
     ├── Right Top
     └── Right Bottom
 ```
+<!-- SPDX-SnippetEnd -->
 
 **Keyboard mapping:**
 - `Enter` → Root's counter
@@ -58,6 +64,11 @@ Root
 
 ## The Code
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module SevenCounters
   Model = Data.define(
@@ -169,6 +180,7 @@ end
 
 Rooibos.run(SevenCounters)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ~90 lines. One module. Everything in one place.
 

@@ -20,12 +20,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case msg
     #   in { type: :http, envelope: :users, status:, body: }
     #     model.with(users: JSON.parse(body))
     #   in { type: :http, envelope: :users, error: }
     #     model.with(error:)
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     HttpResponse = Data.define(:envelope, :status, :body, :headers, :error) do
       include Predicates

@@ -19,6 +19,11 @@ module Rooibos
     #
     # === Examples
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   Update = ->(message, model) {
     #     case message
     #     in { type: :error, command:, exception: }
@@ -29,6 +34,9 @@ module Rooibos
     #       model.with(last_error: message.exception)
     #     end
     #   }
+    #--
+    # SPDX-SnippetEnd
+    #++
     Error = Data.define(:command, :exception) do
       include Predicates
 

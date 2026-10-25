@@ -20,12 +20,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case msg
     #   in { type: :timer, envelope: :dismiss }
     #     model.with(notification: nil)
     #   in { type: :timer, envelope: :animate, elapsed: }
     #     model.with(frame: next_frame(elapsed))
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     Timer = Data.define(:envelope, :elapsed) do
       include Predicates

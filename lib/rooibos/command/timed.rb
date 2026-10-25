@@ -19,6 +19,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   class MyTimer < Data.define(:seconds, :envelope)
     #     include Custom
     #     include Timed
@@ -27,6 +32,9 @@ module Rooibos
     #       Message::Timer.new(envelope:, elapsed: Time.now - start_time)
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     module Timed # :nodoc:
       # Cooperative cancellation needs no grace period.

@@ -24,7 +24,15 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   rooibos run
+      #--
+      # SPDX-SnippetEnd
+      #++
       module Run
         # Runs the run command.
         #

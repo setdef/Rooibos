@@ -23,7 +23,7 @@ module Rooibos
     #
     #--
     # SPDX-SnippetBegin
-    # SPDX-FileCopyrightText: 2026 Kerrick Long
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long
     # SPDX-License-Identifier: MIT-0
     #++
     #   class WebSocketCommand
@@ -87,7 +87,7 @@ module Rooibos
       #
       #--
       # SPDX-SnippetBegin
-      # SPDX-FileCopyrightText: 2026 Kerrick Long
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long
       # SPDX-License-Identifier: MIT-0
       #++
       #   # Database transactions should never be interrupted mid-write
@@ -149,10 +149,18 @@ module Rooibos
       #
       # Pattern matching with a Data.define command:
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   case msg
       #   in { type: :http_response, envelope: :users, status: 200 }
       #     # handle success
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       def deconstruct_keys(keys)
         class_name = self.class.name&.split("::")&.last
         type_name = if class_name

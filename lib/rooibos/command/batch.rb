@@ -24,6 +24,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   Command.batch(
     #     Command.http(:get, "/users", :users),
@@ -45,6 +50,9 @@ module Rooibos
     #       model.with(stats: JSON.parse(body))
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Batch < Data.define(:commands)
       include Custom
 
@@ -58,8 +66,16 @@ module Rooibos
         #
         # === Example
         #
+        #--
+        # SPDX-SnippetBegin
+        # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+        # SPDX-License-Identifier: MIT-0
+        #++
         #   Batch.new(cmd1, cmd2, cmd3)
         #   Batch.new([cmd1, cmd2, cmd3])
+        #--
+        # SPDX-SnippetEnd
+        #++
         def new(*args)
           # DWIM: accept (cmd1, cmd2) or ([cmd1, cmd2])
           commands = (args.size == 1 && args.first.is_a?(Array)) ? args.first : args #: Array[Custom]

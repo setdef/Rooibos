@@ -25,6 +25,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   Command.open(model.selected_file)
     #   Command.open("https://rooibos.run")
@@ -41,6 +46,9 @@ module Rooibos
     #       model.with(error: "Could not open #{path}")
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Open < Data.define(:path, :envelope)
       include Custom
 

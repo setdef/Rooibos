@@ -22,6 +22,11 @@ module Rooibos
   #
   # === Example
   #
+  #--
+  # SPDX-SnippetBegin
+  # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  # SPDX-License-Identifier: MIT-0
+  #++
   #   # From terminal:
   #   rooibos new my_app
   #   cd my_app
@@ -30,6 +35,9 @@ module Rooibos
   #   # Programmatic access:
   #   Rooibos::CLI.call(["new", "my_app"])
   #   Rooibos::CLI.call(["run"])
+  #--
+  # SPDX-SnippetEnd
+  #++
   module CLI
     # Maps command names to handler modules.
     COMMANDS = { # :nodoc:

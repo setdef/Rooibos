@@ -22,6 +22,11 @@ module Rooibos
   #
   # === Example
   #
+  #--
+  # SPDX-SnippetBegin
+  # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  # SPDX-License-Identifier: MIT-0
+  #++
   #   class TestMyApp < Minitest::Test
   #     include Rooibos::TestHelper
   #
@@ -32,6 +37,9 @@ module Rooibos
   #       end
   #     end
   #   end
+  #--
+  # SPDX-SnippetEnd
+  #++
   module TestHelper
     include RatatuiRuby::TestHelper
 
@@ -48,10 +56,18 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def test_websocket_command_protocol
     #     cmd = WebSocketCommand.new("wss://example.com")
     #     validate_rooibos_command!(cmd)
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     def validate_rooibos_command!(command)
       unless command.respond_to?(:rooibos_command?)
         raise Rooibos::Error::Invariant,
@@ -83,6 +99,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def test_dashboard_loads_data
     #     messages = []
     #     update = -> (msg, m) do
@@ -101,6 +122,9 @@ module Rooibos
     #     assert_no_errors(messages)
     #     # ... rest of assertions
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     def assert_no_errors(messages, msg = nil)
       error = messages.find { |m| m.is_a?(Rooibos::Message::Error) }

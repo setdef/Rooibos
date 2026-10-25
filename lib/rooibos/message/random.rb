@@ -22,12 +22,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case msg
     #   in { type: :random, envelope: :roll_die, value: }
     #     model.with(roll: value)
     #   in { type: :random, envelope: :shuffle_seed, value: }
     #     model.with(sort_seed: value)
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     class Random < Data.define(:envelope, :value)
       include Predicates

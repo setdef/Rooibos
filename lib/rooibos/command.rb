@@ -32,6 +32,11 @@ module Rooibos
   #
   # === Examples
   #
+  #--
+  # SPDX-SnippetBegin
+  # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  # SPDX-License-Identifier: MIT-0
+  #++
   #   # Terminate the application
   #   [model, Command.exit]
   #
@@ -40,6 +45,9 @@ module Rooibos
   #
   #   # No side effect
   #   [model, nil]
+  #--
+  # SPDX-SnippetEnd
+  #++
   module Command
     # Terminates the application.
     #
@@ -51,11 +59,19 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   [model, Command.exit]
     #
     #   # Using the class directly
     #   [model, Exit.new]
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Exit < Data.define
       include Custom
 
@@ -108,6 +124,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def update(message, model)
     #     case message
     #     in { type: :key, code: "q" }
@@ -116,6 +137,9 @@ module Rooibos
     #       [model, nil]
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.exit
       Exit.new
     end
@@ -128,6 +152,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Define a message type
     #   class FetchComplete < Data.define(:envelope, :data)
     #     include Rooibos::Message::Predicates
@@ -140,6 +169,9 @@ module Rooibos
     #   # Receive in Update
     #   in { type: :fetch_complete, envelope: :items, data: }
     #     model.with(items: data)
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.deliver(message)
       Deliver.new(message:)
     end
@@ -160,6 +192,11 @@ module Rooibos
     #
     # === Example (Router DSL)
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Nested fragment signals completion
     #   class TaskComplete < Data.define(:envelope, :task_id)
     #     include Rooibos::Message::Predicates
@@ -172,9 +209,17 @@ module Rooibos
     #   observe TaskComplete do |model, message|
     #     model.with(completed_tasks: model.completed_tasks + [message.task_id])
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # === Example (Manual Bubbling)
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Outer Update handles bubbles without Router
     #   def self.handle_nested_result(cmd, model)
     #     return [model, nil] unless cmd.is_a?(Command::Bubble)
@@ -186,6 +231,9 @@ module Rooibos
     #       [model, cmd]  # Re-bubble outward
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.bubble(message)
       Bubble.new(message:)
     end
@@ -202,8 +250,16 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   token = Command.uncancellable
     #   HttpCommand.new(url).call(outlet, token)
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.uncancellable
       cancellation, _origin = Concurrent::Cancellation.new(Concurrent::Promises.resolvable_event)
       cancellation
@@ -223,11 +279,19 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   [model, Command.cancel(model.active_fetch)]
     #
     #   # Using the class directly
     #   [model, Cancel.new(handle: model.active_fetch)]
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Cancel < Data.define(:handle)
       include Custom
 
@@ -246,6 +310,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Dispatch and store handle
     #   cmd = FetchData.new(url)
     #   [model.with(active_fetch: cmd), cmd]
@@ -253,6 +322,9 @@ module Rooibos
     #   # User clicks cancel
     #   when :cancel_clicked
     #     [model.with(active_fetch: nil), Command.cancel(model.active_fetch)]
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.cancel(handle)
       Cancel.new(handle:)
     end
@@ -284,12 +356,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   Command.system("ls -la", :got_files)
     #   Command.system("tail -f log.txt", :log, stream: true)
     #
     #   # Using the class directly
     #   System.new(command: "ls -la", envelope: :got_files, stream: false)
+    #--
+    # SPDX-SnippetEnd
+    #++
     class System < Data.define(:command, :envelope, :stream)
       include Custom
 
@@ -416,6 +496,11 @@ module Rooibos
     #
     # === Example (Batch Mode)
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Return this from update:
     #   [model.with(loading: true), Command.system("ls -la", :got_files)]
     #
@@ -428,9 +513,17 @@ module Rooibos
     #       [model.with(error: stderr), nil]
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # === Example (Streaming Mode)
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Return this from update:
     #   [model.with(loading: true), Command.system("tail -f log.txt", :log, stream: true)]
     #
@@ -447,6 +540,9 @@ module Rooibos
     #       [model.with(loading: false, error: msg), nil]
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.system(command, envelope, stream: false)
       System.new(command:, envelope:, stream:)
     end
@@ -468,11 +564,19 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   Command.map(child_command) { |msg| [:sidebar, msg] }
     #
     #   # Using the class directly
     #   Mapped.new(inner_command: child_command, mapper: ->(msg) { [:sidebar, msg] })
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Mapped < Data.define(:inner_command, :mapper)
       include Custom
 
@@ -519,11 +623,19 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Child returns Command.execute that produces [:got_files, {...}]
     #   child_command = Command.system("ls", :got_files)
     #
     #   # Parent wraps to route as [:sidebar, :got_files, {...}]
     #   parent_command = Command.map(child_command) { |child_result| [:sidebar, *child_result] }
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.map(inner_command, mapper = nil, &block)
       if mapper && block
         raise ArgumentError, "Pass either a mapper callable or a block, not both"
@@ -549,6 +661,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # With callable
     #   cmd = Command.custom(->(out, token) { out.put(:fetched, data) })
     #
@@ -559,6 +676,9 @@ module Rooibos
     #       sleep 1
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.custom(callable = nil, grace_period: nil, &block)
       c = callable || block
 
@@ -641,6 +761,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Variadic syntax
     #   Command.batch(
     #     Command.http(:get, "/users", :users),
@@ -649,6 +774,9 @@ module Rooibos
     #
     #   # Array syntax
     #   Command.batch([cmd1, cmd2, cmd3])
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.batch(*)
       Batch.new(*)
     end
@@ -664,12 +792,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Variadic syntax
     #   Command.all(
     #     Command.http(:get, "/users", :_),
     #     Command.http(:get, "/stats", :_),
     #   )
     #   # Produces: [:all, [user_result, stats_result]]
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.all(envelope, *)
       All.new(envelope, *)
     end
@@ -688,12 +824,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case message
     #   in { type: :open, envelope: path }
     #     model.with(status: "Opened #{path}")
     #   in { type: :error, envelope: path }
     #     model.with(error: "Could not open #{path}")
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     def self.open(path, envelope = path)
       Open.new(path:, envelope:)

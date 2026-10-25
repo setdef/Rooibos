@@ -28,7 +28,7 @@ module Rooibos
     #
     #--
     # SPDX-SnippetBegin
-    # SPDX-FileCopyrightText: 2026 Kerrick Long
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long
     # SPDX-License-Identifier: MIT-0
     #++
     #   class FetchUserCommand
@@ -56,7 +56,7 @@ module Rooibos
     #
     #--
     # SPDX-SnippetBegin
-    # SPDX-FileCopyrightText: 2026 Kerrick Long
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long
     # SPDX-License-Identifier: MIT-0
     #++
     #   class PollerCommand
@@ -109,6 +109,11 @@ module Rooibos
       #
       # === Structured Messages
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   class UserFetched < Data.define(:envelope, :user)
       #     include Rooibos::Message::Predicates
       #   end
@@ -120,6 +125,9 @@ module Rooibos
       #
       #   # Update can also use predicates:
       #   # message.user if message.user_fetched? and message.profile?
+      #--
+      # SPDX-SnippetEnd
+      #++
       #
       # Debug mode validates Ractor-shareability.
       def put(*args)
@@ -153,7 +161,7 @@ module Rooibos
       #
       #--
       # SPDX-SnippetBegin
-      # SPDX-FileCopyrightText: 2026 Kerrick Long
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long
       # SPDX-License-Identifier: MIT-0
       #++
       #   def call(out, token)
@@ -193,7 +201,7 @@ module Rooibos
       #
       #--
       # SPDX-SnippetBegin
-      # SPDX-FileCopyrightText: 2026 Kerrick Long
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long
       # SPDX-License-Identifier: MIT-0
       #++
       #   def call(out, token)
@@ -238,7 +246,7 @@ module Rooibos
       #
       #--
       # SPDX-SnippetBegin
-      # SPDX-FileCopyrightText: 2026 Kerrick Long
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long
       # SPDX-License-Identifier: MIT-0
       #++
       #   def call(out, token)

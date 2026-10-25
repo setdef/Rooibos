@@ -15,6 +15,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # In parent keymap:
     #   key :down, :move_down, route: :file_list
     #
@@ -24,6 +29,9 @@ module Rooibos
     #   # Child UPDATE matches:
     #   in { type: :routed, envelope: :move_down }
     #     handle_move_down(model)
+    #--
+    # SPDX-SnippetEnd
+    #++
     Routed = Data.define(:envelope, :event) do
       include Predicates
 

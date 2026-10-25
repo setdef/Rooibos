@@ -23,6 +23,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   # Using the factory method (recommended)
     #   Command.all(:dashboard,
     #     Command.http(:get, "/users", :_),
@@ -42,6 +47,9 @@ module Rooibos
     #       model.with(users:, stats:, loading: false)
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     class All < Data.define(:envelope, :commands, :nested)
       include Custom
 
@@ -56,10 +64,18 @@ module Rooibos
         #
         # === Example
         #
+        #--
+        # SPDX-SnippetBegin
+        # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+        # SPDX-License-Identifier: MIT-0
+        #++
         #   All.new(:dashboard,
         #     Command.http(:get, "/users", :_),
         #     Command.http(:get, "/stats", :_),
         #   )
+        #--
+        # SPDX-SnippetEnd
+        #++
         def new(tag, *args)
           # DWIM: flatten single-array arg to support both call patterns
           nested = args.size == 1 && args.first.is_a?(Array)

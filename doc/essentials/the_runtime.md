@@ -26,9 +26,15 @@ None of these pieces do anything on their own. Model is data. Update, View, and 
 
 The runtime ties everything together. Pass it your application module and Rooibos does the rest.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Rooibos.run(MyApp)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Starting Up
 

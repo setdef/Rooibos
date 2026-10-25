@@ -20,6 +20,11 @@ You've followed [Simple Apps Don't Need Fragments](fragmentless.md). One module.
 
 This guide uses a 7-fragment dashboard:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Root
 ├── Left Panel
@@ -29,6 +34,7 @@ Root
     ├── Right Top
     └── Right Bottom
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Problem
 
@@ -52,31 +58,54 @@ The Router DSL coordinates this flow declaratively. Include `Rooibos::Router` in
 
 **`route`** binds a fragment to a slice of your model. It declares one level of nesting. The simplest form names a model attribute:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 route :sidebar, to: Sidebar
 route :file_list, to: FileList
 ```
+<!-- SPDX-SnippetEnd -->
 
 Here `:sidebar` means "read from `model.sidebar`, write back with `model.with(sidebar: ...)`". The symbol is shorthand for extraction and merging.
 
 When your model stores fragments in hashes or other structures, use `read:` and `write:` lambdas instead:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 route read: ->(model) { model.panels[:sidebar] },
       write: ->(current_model, value) { current_model.with(panels: current_model.panels.merge(sidebar: value)) },
       to: Sidebar
 ```
+<!-- SPDX-SnippetEnd -->
 
 Another common pattern is dynamic routing based on model state. Route to whichever tab is active:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 route read: ->(model) { model.tabs[model.active_tab] },
       write: ->(current_model, value) { current_model.with(tabs: current_model.tabs.merge(current_model.active_tab => value)) },
       to: TabContent
 ```
+<!-- SPDX-SnippetEnd -->
 
 `route` returns a **Route**, an object that pairs the fragment with its accessor. You can capture this for later reference:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 ACTIVE_TAB = route read: ->(model) { model.tabs[model.active_tab] },
                    write: ->(model, value) { model.with(tabs: model.tabs.merge(model.active_tab => value)) },
@@ -84,6 +113,7 @@ ACTIVE_TAB = route read: ->(model) { model.tabs[model.active_tab] },
 
 forward_events :enter, to: ACTIVE_TAB, as: :submit
 ```
+<!-- SPDX-SnippetEnd -->
 
 Most routes don't need this. Capture the Route when neither the model attribute symbol nor the fragment module can unambiguously identify the route.
 
@@ -106,17 +136,29 @@ The generated Update routes messages to nested fragments automatically.
 
 Lambda actions run directly and return commands or model updates:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 action :quit, -> { Rooibos::Command.exit }
 action scroll_up: -> (_message, model) { model.with(offset: model.offset - 1) }
 ```
+<!-- SPDX-SnippetEnd -->
 
 Routed actions dispatch a `Message::Routed` to a fragment. The action name becomes the envelope:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 action go_back: HistoryPanel
 action :show_details, InfoPanel
 ```
+<!-- SPDX-SnippetEnd -->
 
 > [!NOTE]
 > Actions are handlers, routes are destinations. Use action names where you could use a lambda (e.g., `receive_events :q, :quit`). For routing destinations, use `to:` with a model attribute symbol, a fragment module, or a Route (see [Routes](#routes)).
@@ -127,6 +169,11 @@ Many Router declarations support **guards**, predicates that control when handle
 
 **`only`/`skip` blocks** scope guards to multiple declarations:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 only when: -> (_message, model) { model.focused? } do
   forward_events :j, to: :list, as: :move_down
@@ -138,9 +185,15 @@ skip when: -> (_message, model) { model.locked? } do
   receive_events :d, :delete  # skipped when locked
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 **`route_to` blocks** scope the destination for multiple forwards:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 only when: COUNTER_ACTIVE do
   route_to :counter_tab do
@@ -150,6 +203,7 @@ only when: COUNTER_ACTIVE do
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Choose a guard alias to match your semantics: `when:`, `if:`, `only:`, `guard:` (positive); `unless:`, `except:`, `skip:` (negative).
 
@@ -200,21 +254,33 @@ Handlers accept zero or two arguments. Zero-argument handlers work for side-effe
 
 The base `forward` method accepts a predicate lambda. The lambda receives `(message, model)`. If it returns a value other than `nil` or `false`, the message is forwarded. Use this for complex matching logic that the specialized variants cannot express:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 forward -> (msg, _) { msg.key? && msg.ctrl? },  to: :editor
 forward -> (msg, _) { msg.key? && msg.shift? }, to: Sidebar
 forward -> (msg, _) { msg.key? && msg.text? },  to: ACTIVE_TAB
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### `forward_events`
 
 Matches raw RatatuiRuby events by their `to_sym` value. This covers key presses, mouse clicks, and other terminal events. Pass a symbol for a single event, or an array for multiple events that route to the same destination:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 forward_events :enter,      to: :active_form
 forward_events [:up, :k],   to: :list
 forward_events [:down, :j], to: :list
 ```
+<!-- SPDX-SnippetEnd -->
 
 To avoid spreading knowledge of your keybindings throughout your application, [wrap the event in a semantic name using `as:`](#envelope-transformation-with-as).
 
@@ -222,10 +288,16 @@ To avoid spreading knowledge of your keybindings throughout your application, [w
 
 Matches `Message::Routed` messages by their `envelope`. Use this when an outer fragment has already routed an event and you need to route it further to a nested fragment:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 forward_routed :submit, to: :form_validator
 forward_routed :scroll_up, to: :list
 ```
+<!-- SPDX-SnippetEnd -->
 
 To decouple outer fragments from deeply nested fragments, [transform the envelope before forwarding using `as:`](#envelope-transformation-with-as).
 
@@ -233,10 +305,16 @@ To decouple outer fragments from deeply nested fragments, [transform the envelop
 
 Matches messages by class. This is ideal for custom message types from your application, or RatatuiRuby event classes like `Event::Resize`:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 forward_instances_of RatatuiRuby::Event::Resize, to: :main_layout
 forward_instances_of ThemeChanged,               to: :theme_manager
 ```
+<!-- SPDX-SnippetEnd -->
 
 To send the same message to multiple routes, use [`broadcast:`](#broadcasting).
 
@@ -244,12 +322,18 @@ To send the same message to multiple routes, use [`broadcast:`](#broadcasting).
 
 Matches any message. Use it as a catch-all, or combine it with guards to conditionally route unhandled messages:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 only when: ->(message, model) { model.active_tab == :counter_tab } do
   forward_all to: :counter_tab
 end
 forward_all to: :active_panel
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### Envelope Transformation with `as:`
 
@@ -258,6 +342,11 @@ forward_all to: :active_panel
 - **With `as:`** — Raw messages are wrapped in a new `Message::Routed` with the given envelope. Already-routed messages have their envelope transformed; the original `event` is preserved.
 - **Without `as:`** — The raw message passes through unchanged. The nested fragment receives exactly what the router matched.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Nested fragment receives Message::Routed(envelope: :submit, event: RatatuiRuby::Event::Key(:enter))
 forward_events :enter, to: :form, as: :submit
@@ -265,9 +354,15 @@ forward_events :enter, to: :form, as: :submit
 # Nested fragment receives the raw RatatuiRuby::Event::Key(:enter) event
 forward_events :enter, to: :form
 ```
+<!-- SPDX-SnippetEnd -->
 
 This applies to every forward variant:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Re-wraps with a new envelope, replacing the existing one
 forward_routed :counter_1, to: :left_panel, as: :leaf_1
@@ -278,6 +373,7 @@ forward_routed :submit, to: :form_validator
 # Nested fragment receives the raw class instance
 forward_instances_of RatatuiRuby::Event::Resize, to: :main_layout
 ```
+<!-- SPDX-SnippetEnd -->
 
 Use `as:` to decouple layers. Each layer speaks its inner fragment's API without knowing what lies deeper. The outer fragment binds keys to semantic names. Inner fragments depend upon those names. Change keybindings without changing inner fragments. Reorganize inner fragments without changing outer ones.
 
@@ -287,18 +383,30 @@ Use `as:` to decouple layers. Each layer speaks its inner fragment's API without
 
 All forward variants support `broadcast: true` to send to all declared routes, or `broadcast_to:` with an array of specific route names:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 forward_instances_of RatatuiRuby::Event::Resize, broadcast: true
 forward_routed :clock, broadcast: true
 forward_events :enter, broadcast_to: [:form_a, :form_b]
 forward ->(msg, _) { msg.important? }, broadcast_to: [:sidebar, :main_panel]
 ```
+<!-- SPDX-SnippetEnd -->
 
 Combine `broadcast: true` or `broadcast_to:` with `as:` to wrap messages in a semantic envelope. Nested fragments receive `Message::Routed` with the given envelope, not the raw class:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 forward_instances_of Rooibos::Message::Timer, broadcast: true, as: :refresh
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Intercept / Receive Family
 
@@ -312,15 +420,26 @@ Use **`intercept*`** when stopping a bubbled message mid-chain before it reaches
 
 Matches raw RatatuiRuby events by `to_sym`. The second argument can be an action name or a handler lambda:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :ctrl_c, :quit
 receive_events :q, :quit
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### `receive_instances_of` / `intercept_instances_of`
 
 Matches messages by class. Use `receive` for messages addressed to you. Use `intercept` to stop a bubbled message mid-chain:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Terminal handling of bubbled message at Root
 receive_instances_of FatalError,
@@ -334,11 +453,17 @@ intercept_instances_of LeafReset,
 receive_instances_of ThemeChanged,
   -> (msg, model) { model.with(theme: msg.theme) }
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### `receive_routed` / `intercept_routed`
 
 Matches `Message::Routed` by envelope. Use this when an outer fragment has forwarded a message and your fragment handles it:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_routed :panel_self,
   -> (_, model) {
@@ -346,11 +471,17 @@ receive_routed :panel_self,
     model.with(count: count >= 10 ? 0 : count)
   }
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### `receive` / `intercept`
 
 The base methods accept a predicate lambda for complex matching logic. A single fragment can have multiple `receive` declarations, each handling a different concern. This keeps related logic grouped together rather than merged into one giant conditional:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 # Concern: Visual mode commands (Shift+key combinations)
 only when: -> (_message, model) { model.mode == :visual } do
@@ -362,24 +493,37 @@ end
 receive -> (message, model) { model.mode == :insert && message.key? && message.text? },
   -> (message, model) { model.with(buffer: model.buffer + message.char) }
 ```
+<!-- SPDX-SnippetEnd -->
 
 Each `receive` handles one concern. The Router tries them in order; the first match wins. This is clearer than a single handler with nested conditionals.
 
 Use `intercept` with a predicate when stopping a bubbled message mid-chain:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 intercept -> (message, model) { model.locked? && message.envelope == :bubbled_lockable },
   -> (_, _) { nil }
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### `receive_all` / `intercept_all`
 
 Matches any message. Combine with guards to create conditional catch-alls. For example, block all input when a fragment is inactive:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_all -> (msg, model) { [model, nil] },
   unless: -> (_, model) { model.active }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Observe Family
 
@@ -389,16 +533,27 @@ receive_all -> (msg, model) { [model, nil] },
 
 Matches every message. This is useful for metrics, debugging, or global state updates that apply regardless of message type:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 observe_all -> (msg, model) {
   model.with(message_count: model.message_count + 1)
 }
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### `observe_instances_of`
 
 Matches messages by class. Use it to react to custom message types while allowing them to continue to other handlers:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 observe_instances_of ThemeChanged,
   -> (msg, model) { model.with(theme: msg.theme) }
@@ -406,15 +561,22 @@ observe_instances_of ThemeChanged,
 observe_instances_of TabSelected,
   -> (msg, model) { model.with(active_tab: msg.tab) }
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### `observe_events`
 
 Matches raw RatatuiRuby events by `to_sym`. Use it for event-specific side effects:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 observe_events :enter,
   -> (_, model) { [model, Rooibos::Command.custom(Logger.log("Enter pressed"))] }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ---
 
@@ -426,6 +588,11 @@ The `route_to:` parameter accepts the same three forms as `to:` in the forward f
 
 This is useful when an outer fragment doesn't need to know everything its nested fragments handle. A tab container might only care which tab is active. It doesn't care what each tab does with keyboard events. The active tab handles its own messages; the container just routes them.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :"[", :prev_tab
 receive_events :"]", :next_tab
@@ -442,6 +609,7 @@ otherwise route_to: :dashboard
 
 Update = from_router
 ```
+<!-- SPDX-SnippetEnd -->
 
 The semantics are precise:
 
@@ -461,34 +629,58 @@ For deeply nested fragments, use `otherwise` at each level. Messages flow inward
 
 Root handles tab switching and forwards everything else to the active tab:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :"[", :prev_tab
 receive_events :"]", :next_tab
 otherwise route_to: :active_tab
 ```
+<!-- SPDX-SnippetEnd -->
 
 The Tab fragment handles form submission and forwards everything else to the active panel:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :enter, :submit_form
 otherwise route_to: :active_panel
 ```
+<!-- SPDX-SnippetEnd -->
 
 The Panel fragment handles toggles and forwards everything else to the active field:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :space, :toggle
 otherwise route_to: :active_field
 ```
+<!-- SPDX-SnippetEnd -->
 
 The Field fragment is a leaf. It handles everything that made it this far. There is no `otherwise` because nothing is nested below it. A catch-all receive handles character insertion:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 receive_events :backspace, :delete_char
 
 receive -> (msg, _) { msg.key? && msg.text? },
   -> (msg, model) { model.with(buffer: model.buffer + msg.char) }
 ```
+<!-- SPDX-SnippetEnd -->
 
 Each level declares one line: `otherwise route_to: :nested`. For 15 levels, that's 15 one-liners across the whole app. Not 15 levels of explicit per-message routing.
 
@@ -508,9 +700,15 @@ This order applies to messages from anywhere. Messages sent inward via `forward`
 
 **`from_router`** generates the Update lambda:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Update = from_router
 ```
+<!-- SPDX-SnippetEnd -->
 
 The generated Update:
 1. Routes prefixed messages to nested fragments
@@ -529,6 +727,11 @@ Nested fragments send data outward using commands:
 
 Define outward message types with `Rooibos::Message::Predicates` and an `envelope` attribute.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 class LeafReset < Data.define(:envelope, :count)
   include Rooibos::Message::Predicates
@@ -538,11 +741,17 @@ class PanelReset < Data.define(:envelope, :count)
   include Rooibos::Message::Predicates
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Custom messages enable type checks like `message.leaf_reset?`. Use them in forward declarations or manual Update functions.
 
 In a nested fragment's Update, check a threshold condition and send a message outward:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 if new_count >= 10
   message = LeafReset.new(envelope: model.name.to_sym, count: new_count)
@@ -551,18 +760,30 @@ else
   model.with(count: new_count)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 In an outer fragment, observe the bubbled message to update local state:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 observe_instances_of LeafReset,
   -> (msg, model) { model.with(resets: model.resets + 1) }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Semantic Transformation (Intercept + Re-bubble)
 
 When a bubbled message needs transformation before continuing, intercept it and re-bubble a new message. For example, a Panel intercepts `LeafReset`, transforms it to `PanelChildReset` with added context, and re-bubbles:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 intercept_instances_of LeafReset,
   -> (msg, model) {
@@ -570,6 +791,7 @@ intercept_instances_of LeafReset,
     [model.with(nested_resets: model.nested_resets + 1), Rooibos::Command.bubble(transformed)]
   }
 ```
+<!-- SPDX-SnippetEnd -->
 
 This pattern lets intermediate fragments add context or aggregate information while preserving the outward flow.
 
@@ -577,6 +799,11 @@ This pattern lets intermediate fragments add context or aggregate information wh
 
 Sometimes a fragment signals outward AND starts async work. Use `Command.batch` to do both. For example, when a user clicks "Download", bubble a notification to outer fragments while simultaneously starting an HTTP request:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 if message.download?
   [model.with(downloading: true),
@@ -586,6 +813,7 @@ if message.download?
    )]
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Two things happen:
 
@@ -594,10 +822,16 @@ Two things happen:
 
 An outer fragment (perhaps several levels up) can observe the bubble:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 observe_instances_of DownloadStarted,
   -> (msg, model) { model.with(status: "Downloading #{msg.filename}...") }
 ```
+<!-- SPDX-SnippetEnd -->
 
 ---
 

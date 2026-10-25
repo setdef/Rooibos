@@ -30,6 +30,11 @@ Testing TUI applications is challenging because:
 - Setting the PTY as the controlling terminal via `TIOCSCTTY`
 - Connecting the child's stdin/stdout/stderr to the PTY
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 require "pty"
 
@@ -40,18 +45,25 @@ require "pty"
 # what we write to w, the child reads from stdin.
 pty_out, pty_in, pid = PTY.spawn("rooibos", "run", chdir: app_dir)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### 2. Escape the Parent's Bundler Context
 
 When tests run via `bundle exec`, child processes inherit that Bundler context.
 For generated apps to use their own `Gemfile`, wrap spawning in:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Bundler.with_unbundled_env do
   pty_out, pty_in, pid = PTY.spawn("rooibos", "run", chdir: app_dir)
   # ... all PTY interaction must happen inside this block
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### 3. Drain the PTY Output Buffer
 
@@ -61,6 +73,11 @@ to write, never reading your input.
 
 Use a background thread to continuously drain output:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 reader = Thread.new do
   loop do
@@ -76,6 +93,7 @@ end
 
 reader.kill rescue nil
 ```
+<!-- SPDX-SnippetEnd -->
 
 `PTYTestHelper#drain_pty` in `test/pty_test_helper.rb` does this for you.
 
@@ -89,6 +107,11 @@ runs under load.
 
 Wait instead for text the app draws once it is ready, with a generous deadline:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 include PTYTestHelper
 
@@ -96,6 +119,7 @@ reader, arrivals = drain_pty(pty_out, output_buffer)
 wait_for_pty_output(output_buffer, arrivals, "[Exit App]") # welcome screen's last row
 pty_in.write("\x03")
 ```
+<!-- SPDX-SnippetEnd -->
 
 `wait_for_pty_output` fails the test with the output so far if the app exits
 first or the deadline passes. In an `ensure`, call `reap_pty_app(pid)` so a
@@ -107,22 +131,34 @@ failing test does not leave the app running.
 TUI apps that query terminal size will get zero and may crash (e.g., negative width
 calculations). Set standard 80×24 dimensions after spawning:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 require "io/console"
 
 pty_out, pty_in, pid = PTY.spawn("rooibos", "run", chdir: app_dir)
 pty_out.winsize = [24, 80]  # rows, columns
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### 6. Send Key Events as Raw Bytes
 
 Ctrl+C is sent as the ETX byte (0x03), not as a signal:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 pty_in.sync = true       # Disable buffering
 pty_in.write("\x03")     # ETX = Ctrl+C
 pty_in.flush
 ```
+<!-- SPDX-SnippetEnd -->
 
 Crossterm parses bytes 0x01-0x1A as Ctrl+A through Ctrl+Z:
 
@@ -142,6 +178,11 @@ c @ b'\x01'..=b'\x1A' => KeyEvent::new(
 
 Generated apps expect `rooibos` to be installed as a gem. For tests:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 def require_global_rooibos!
   require "rooibos/version"
@@ -151,6 +192,7 @@ def require_global_rooibos!
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Run `rake install:force` before tests (CI does this automatically).
 
@@ -182,11 +224,17 @@ This pattern isn't currently exposed in `Rooibos::TestHelper` because most
 testing needs are met by `with_test_terminal`. However, reach out if you need
 PTY-based E2E testing regularly, and you would use a helper like the following.
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 Rooibos::TestHelper.with_pty("rooibos", "run") do |pty_in, pty_out, pid|
   # ...
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 If you'd use this, please post to the
 [RatatuiRuby forum](https://forum.setdef.com/tags/c/ratatui-ruby/6/feature-request)

@@ -23,12 +23,20 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   case msg
       #   in { type: :system, envelope: :build, status: 0, stdout: }
       #     model.with(output: stdout)
       #   in { type: :system, envelope: :build, status: }
       #     model.with(error: "Build failed with exit #{status}")
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       #
       Batch = Data.define(:envelope, :stdout, :stderr, :status) do
         include Predicates

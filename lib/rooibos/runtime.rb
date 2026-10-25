@@ -26,7 +26,7 @@ module Rooibos
   #
   #--
   # SPDX-SnippetBegin
-  # SPDX-FileCopyrightText: 2026 Kerrick Long
+  # SPDX-SnippetCopyrightText: 2026 Kerrick Long
   # SPDX-License-Identifier: MIT-0
   #++
   #   Rooibos.run(
@@ -48,6 +48,11 @@ module Rooibos
     # This allows your application to do work at startup, and your Update will be called with the result.
     # It also allows you to create a more complex model with access to <tt>ARGV</tt> and <tt>ENV</tt>.
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   module MyApp
     #     # Init is any callable, and returns an immutable Model and/or Command, according to your application's needs.
     #     # The Model is your application's initial state, and the Command is any command to run at startup.
@@ -72,12 +77,20 @@ module Rooibos
     #   end
     #
     #   Rooibos.run(MyApp)
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # == Root Fragment with auto-Init
     #
     # Pass a fragment module with a <tt>Model</tt> class and <tt>Update</tt> and <tt>View</tt> constants.
     # Your application will be idle until a RatatuiRuby::Event message is sent to your Update.
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   module MyApp
     #     # Model is anything that responds to <tt>new</tt>.
     #     Model = Data.define(:count).new(count: 0)
@@ -96,6 +109,9 @@ module Rooibos
     #   end
     #
     #   Rooibos.run(MyApp)
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # == Explicit Parameters API
     #
@@ -106,11 +122,19 @@ module Rooibos
     # Pass <tt>model:</tt>, <tt>view:</tt>, and <tt>update:</tt> directly. The runtime
     # skips Init and uses your model as the starting state.
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   Rooibos.run(
     #     model: Ractor.make_shareable(MyApp::Model.new(count: 0)),
     #     view: MyApp::View,
     #     update: MyApp::Update
     #   )
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # == Parameters
     #
@@ -149,7 +173,7 @@ module Rooibos
     #
     #--
     # SPDX-SnippetBegin
-    # SPDX-FileCopyrightText: 2026 Kerrick Long
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long
     # SPDX-License-Identifier: MIT-0
     #++
     #   # Just model

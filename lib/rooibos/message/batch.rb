@@ -15,12 +15,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case msg
     #   in Message::Batch
     #     out.put(:all_done)
     #   in [:progress, pct]
     #     model.with(progress: pct)
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     Batch = Data.define(:command) do
       include Predicates

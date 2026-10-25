@@ -20,10 +20,18 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case msg
     #   in { type: :all, envelope: :parallel, results: }
     #     model.with(outputs: results)
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     All = Data.define(:envelope, :results, :nested) do
       include Predicates

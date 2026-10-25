@@ -10,6 +10,11 @@ hierarchy with tabbed navigation, outward communication, and theme cycling.
 
 ## Architecture
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 App (root)
 ├── TabBar           → bubble TabSelected on [/] or click
@@ -23,6 +28,7 @@ App (root)
 ├── ColorTab         → scrollable color picker
 └── Controls         → stateless hotkey display
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Hotkeys
 
@@ -99,9 +105,15 @@ Every Router API is exercised somewhere in the hierarchy:
 
 ## Usage
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```bash
 ruby examples/app_tabbed_fragments/app.rb
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## See Also
 

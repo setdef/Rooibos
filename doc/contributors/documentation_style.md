@@ -38,6 +38,11 @@ Tutorials teach through action. Readers learn by doing, then understanding.
 
 ### Example
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```markdown
 # Adding State to Your App
 
@@ -66,6 +71,7 @@ You should see...
 
 The `Model` holds all of your application state...
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Guidelines
 
@@ -94,6 +100,11 @@ Every concept doc follows this pattern:
 
 ### Example
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```markdown
 # The Elm Architecture
 
@@ -124,6 +135,7 @@ The Elm Architecture solves this with **unidirectional data flow**:
 
 ...
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Guidelines
 
@@ -140,6 +152,11 @@ Use callouts to highlight important information. Standard types:
 
 ### Syntax
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```markdown
 > **Note**: Background context that's helpful but not critical.
 
@@ -149,6 +166,7 @@ Use callouts to highlight important information. Standard types:
 
 > **Caution**: High-risk actions that could cause data loss or crashes.
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### When to Use
 
@@ -167,6 +185,11 @@ Every document should have **3+ cross-references** to related docs.
 
 ### Related Topic Links
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```markdown
 See [The Elm Architecture](../essentials/the_elm_architecture.md) for background.
 
@@ -174,24 +197,37 @@ For advanced patterns, see [Fractal Architecture](../scaling_up/fractal_architec
 
 Related: [Commands](commands.md) | [Messages](messages.md) | [The Runtime](the_runtime.md)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Next/Previous Navigation
 
 Tutorial chapters and sequential docs should end with navigation links:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```markdown
 ---
 
 ← Previous: [Handling Input](04_handling_input.md) | Next: [Organizing Your Code](06_organizing_your_code.md) →
 ```
+<!-- SPDX-SnippetEnd -->
 
 ### Link to RatatuiRuby
 
 Rooibos docs focus on architecture. Link to RatatuiRuby for rendering:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```markdown
 For widget details, see the [RatatuiRuby List docs](https://ratatui-ruby.dev/docs).
 ```
+<!-- SPDX-SnippetEnd -->
 
 ---
 
@@ -250,6 +286,11 @@ Use fenced code blocks with language identifier:
 
 Every concept doc starts with learning objectives:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```markdown
 After reading this guide, you will know:
 
@@ -257,6 +298,7 @@ After reading this guide, you will know:
 - Why immutability matters in MVU
 - When to use nested structs vs. flat state
 ```
+<!-- SPDX-SnippetEnd -->
 
 This pattern comes from Rails Guides and sets reader expectations.
 

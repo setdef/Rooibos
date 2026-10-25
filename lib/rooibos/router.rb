@@ -42,6 +42,11 @@ module Rooibos
   #
   # === Example
   #
+  #--
+  # SPDX-SnippetBegin
+  # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  # SPDX-License-Identifier: MIT-0
+  #++
   #   module Dashboard
   #     include Rooibos::Router
   #
@@ -56,6 +61,9 @@ module Rooibos
   #
   #     Update = from_router
   #   end
+  #--
+  # SPDX-SnippetEnd
+  #++
   module Router
     # Sentinel for "all routes" - unique object prevents accidental collision
     ALL_ROUTES = Object.new.freeze
@@ -112,6 +120,11 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   module MyFragment
       #     include Rooibos::Router
       #
@@ -120,6 +133,9 @@ module Rooibos
       #
       #     Update = from_router
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       def from_router
         RouterUpdate.new(
           inward: Flow::Inward.new(observes:, receives:, forwards:, otherwises:, routes:),
@@ -148,6 +164,11 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   # Named attribute (most common)
       #   route :sidebar, to: Sidebar
       #
@@ -161,6 +182,9 @@ module Rooibos
       #                 write: ->(m, v) { m.with(tabs: m.tabs.merge(m.active_tab => v)) },
       #                 to: TabContent
       #   forward_events :enter, to: ACTIVE, as: :submit
+      #--
+      # SPDX-SnippetEnd
+      #++
       def route(prefix = nil, to:, read: nil, write: nil, **)
         routes.add(Route.new(prefix: prefix&.to_s&.to_sym, fragment: to, read:, write:))
       end
@@ -180,6 +204,11 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   # Lambda action
       #   action :quit, -> { Rooibos::Command.exit }
       #
@@ -188,6 +217,9 @@ module Rooibos
       #
       #   # Routed action (dispatches :go_back to HistoryPanel)
       #   action :go_back, HistoryPanel
+      #--
+      # SPDX-SnippetEnd
+      #++
       def action(name = nil, handler = nil, **kwargs)
         if name && handler
           actions.add(name, handler)
@@ -210,9 +242,17 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   receive_events :ctrl_c, :quit
       #   receive_events :q, :quit
       #   receive_events :enter, ->(_, model) { model.with(submitted: true) }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def receive_events(...)
         receives.add_events(...)
       end
@@ -227,8 +267,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   receive_routed :panel_self,
       #     ->(_, model) { model.with(count: model.count + 1) }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def receive_routed(...)
         receives.add_routed(...)
       end
@@ -243,8 +291,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   receive_instances_of FatalError,
       #     ->(msg, model) { [model.with(error: msg), Rooibos::Command.exit] }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def receive_instances_of(...)
         receives.add_instances_of(...)
       end
@@ -258,8 +314,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   receive_all ->(msg, model) { [model, nil] },
       #     unless: ->(_, model) { model.active }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def receive_all(...)
         receives.add_all(...)
       end
@@ -273,8 +337,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   receive ->(msg, _) { msg.key? && msg.text? },
       #     ->(msg, model) { model.with(buffer: model.buffer + msg.char) }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def receive(...)
         receives.add_custom(...)
       end
@@ -303,8 +375,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   forward_events :enter, to: :active_form, as: :submit
       #   forward_events [:up, :k], to: :list, as: :move_up
+      #--
+      # SPDX-SnippetEnd
+      #++
       def forward_events(keys, to: @_scoped_target, **)
         forwards.add_events(keys, to:, **)
       end
@@ -319,8 +399,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   forward_instances_of RatatuiRuby::Event::Resize, to: :main_layout
       #   forward_instances_of ThemeChanged, broadcast: true
+      #--
+      # SPDX-SnippetEnd
+      #++
       def forward_instances_of(klass, to: @_scoped_target, **)
         forwards.add_instances_of(klass, to:, **)
       end
@@ -340,8 +428,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   forward_routed :leaf_1, to: :top_leaf, as: :increment
       #   forward_routed :leaf_2, to: :bottom_leaf, as: :increment
+      #--
+      # SPDX-SnippetEnd
+      #++
       def forward_routed(envelopes, to: @_scoped_target, **)
         forwards.add_routed(envelopes, to:, **)
       end
@@ -353,10 +449,18 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   only when: -> (_, model) { model.active_tab == :counter_tab } do
       #     forward_all to: :counter_tab
       #   end
       #   forward_all to: :active_panel
+      #--
+      # SPDX-SnippetEnd
+      #++
       def forward_all(to: @_scoped_target, **guard_opts)
         forwards.add_custom(Predicate::Always.new, to:, **guard_opts)
       end
@@ -369,8 +473,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   forward ->(msg, _) { msg.key? && msg.ctrl? },  to: :editor
       #   forward ->(msg, _) { msg.key? && msg.shift? }, to: Sidebar
+      #--
+      # SPDX-SnippetEnd
+      #++
       def forward(predicate, to: @_scoped_target, **)
         forwards.add_custom(predicate, to:, **)
       end
@@ -384,8 +496,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   observe_events :enter,
       #     ->(_, model) { [model, Rooibos::Command.custom(Logger.log("Enter pressed"))] }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def observe_events(...)
         observes.add_events(...)
       end
@@ -397,8 +517,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   observe_routed :submit,
       #     ->(_, model) { model.with(submissions: model.submissions + 1) }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def observe_routed(...)
         observes.add_routed(...)
       end
@@ -410,8 +538,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   observe_instances_of LeafReset,
       #     ->(_, model) { model.with(nested_resets: model.nested_resets + 1) }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def observe_instances_of(...)
         observes.add_instances_of(...)
       end
@@ -423,9 +559,17 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   observe_all ->(msg, model) {
       #     model.with(message_count: model.message_count + 1)
       #   }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def observe_all(...)
         observes.add_all(...)
       end
@@ -438,8 +582,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   observe ->(msg, _) { msg.leaf_reset? || msg.panel_reset? },
       #     ->(_, model) { model.with(total_resets: model.total_resets + 1) }
+      #--
+      # SPDX-SnippetEnd
+      #++
       def observe(...)
         observes.add_custom(...)
       end
@@ -457,11 +609,19 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   otherwise route_to: :counter_tab,
       #     when: ->(_, model) { model.active_tab == :counter }
       #   otherwise route_to: :color_tab,
       #     when: ->(_, model) { model.active_tab == :color }
       #   otherwise route_to: :dashboard
+      #--
+      # SPDX-SnippetEnd
+      #++
       def otherwise(...)
         otherwises.add(...)
       end
@@ -474,9 +634,17 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   only when: -> (_, model) { model.focused? } do
       #     forward_events :j, to: :list, as: :move_down
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       private def only(when: nil, if: nil, &)
         Guard.scoped(binding.local_variable_get(:when) || binding.local_variable_get(:if), &)
       end
@@ -488,9 +656,17 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   skip when: -> (_, model) { model.locked? } do
       #     receive_events :d, :delete
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       private def skip(when: nil, if: nil, &)
         positive = binding.local_variable_get(:when) || binding.local_variable_get(:if)
         Guard.scoped(-> (msg, model) { !positive.call(msg, model) }, &)
@@ -504,11 +680,19 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   route_to :left_panel do
       #     forward_events :a, as: :panel_self
       #     forward_events :"1", as: :leaf_1
       #     forward_events :"2", as: :leaf_2
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       private def route_to(target)
         @_scoped_target = target
         yield if block_given?

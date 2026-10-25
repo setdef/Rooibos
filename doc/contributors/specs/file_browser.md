@@ -570,6 +570,11 @@ The following features are explicitly deferred to future versions:
 
 #### Default View - Directory Listing
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 ~/projects/myapp                                                      ? for help
 ┌──────────────────────┬────────────────────────────────┬────────────────────────────┐
@@ -595,9 +600,15 @@ The following features are explicitly deferred to future versions:
 └──────────────────────┴────────────────────────────────┴────────────────────────────┘
 ~/projects/myapp │ 8 items (5 dirs, 3 files) │ README.md - 3.4KB
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### File Preview - Source Code
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 ~/projects/myapp/app/models                                           ? for help
 ┌──────────────────────┬────────────────────────────────┬────────────────────────────┐
@@ -624,9 +635,15 @@ The following features are explicitly deferred to future versions:
 └──────────────────────┴────────────────────────────────┴────────────────────────────┘
 ~/projects/myapp/app/models │ 2 items │ user.rb - 2.1KB - 45 lines
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### Filter Active - Searching for Files
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 ~/projects/myapp                                                      ? for help
 ┌──────────────────────┬────────────────────────────────┬────────────────────────────┐
@@ -653,9 +670,15 @@ The following features are explicitly deferred to future versions:
 └──────────────────────┴────────────────────────────────┴────────────────────────────┘
 Filter: *test* │ 3 matches │ Press Esc to clear filter
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### Delete Confirmation Dialog
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 ~/projects/myapp/test                                                 ? for help
 ┌──────────────────────┬────────────────────────────────┬────────────────────────────┐
@@ -681,9 +704,15 @@ Filter: *test* │ 3 matches │ Press Esc to clear filter
 └──────────────────────┴────────────────────────────────┴────────────────────────────┘
 ~/projects/myapp/test │ 4 items │ old_test.rb - 456B
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### Help Overlay
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 ~/projects/myapp                                                      ? for help
 ┌──────────────────────┬────────────────────────────────┬────────────────────────────┐
@@ -718,9 +747,15 @@ Filter: *test* │ 3 matches │ Press Esc to clear filter
 └──────────────────────┴────────────────────────────────┴────────────────────────────┘
 ~/projects/myapp │ 8 items (5 dirs, 3 files) │ README.md - 3.4KB
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### Error State - Permission Denied
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 ~/restricted                                                          ? for help
 ┌──────────────────────┬────────────────────────────────┬────────────────────────────┐
@@ -744,9 +779,15 @@ Filter: *test* │ 3 matches │ Press Esc to clear filter
 └──────────────────────┴────────────────────────────────┴────────────────────────────┘
 ⚠ Error: Permission denied - Cannot read directory /restricted/secret
 ```
+<!-- SPDX-SnippetEnd -->
 
 #### Loading State - Large Directory
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 ~/large-project/node_modules                                          ? for help
 ┌──────────────────────┬────────────────────────────────┬────────────────────────────┐
@@ -771,4 +812,5 @@ Filter: *test* │ 3 matches │ Press Esc to clear filter
 └──────────────────────┴────────────────────────────────┴────────────────────────────┘
 ~/large-project/node_modules │ Loading... │ Press Esc to cancel
 ```
+<!-- SPDX-SnippetEnd -->
 

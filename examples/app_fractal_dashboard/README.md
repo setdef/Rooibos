@@ -10,6 +10,11 @@ and the declarative `Rooibos::Router` DSL.
 
 ## Architecture
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```
 Dashboard (root)
 ├── StatsPanel
@@ -22,6 +27,7 @@ Dashboard (root)
     ├── CustomShellInput   (text input)
     └── CustomShellOutput  (streaming output)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Hotkeys
 
@@ -55,8 +61,14 @@ Both variants produce identical behavior. Only the Update implementation differs
 
 ## Usage
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```bash
 ruby examples/app_fractal_dashboard/app.rb manual   # Verbose pattern matching
 ruby examples/app_fractal_dashboard/app.rb router   # Router DSL
 ruby examples/app_fractal_dashboard/app.rb          # Coin flip!
 ```
+<!-- SPDX-SnippetEnd -->

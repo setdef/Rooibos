@@ -27,6 +27,11 @@ module Rooibos
     #
     # === Example: Periodic refresh
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def update(msg, model)
     #     case msg
     #     in { type: :clock, envelope: :refresh, time: }
@@ -34,9 +39,17 @@ module Rooibos
     #        Command.clock(1, :refresh)]
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # === Example: "Last updated" display
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def update(msg, model)
     #     case msg
     #     in { type: :clock, envelope: :clock, time: }
@@ -45,6 +58,9 @@ module Rooibos
     #        Command.clock(1, :clock)]
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Clock < Data.define(:seconds, :envelope)
       include Custom
       include Timed

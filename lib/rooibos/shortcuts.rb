@@ -18,6 +18,11 @@ module Rooibos
   #
   # === Example
   #
+  #--
+  # SPDX-SnippetBegin
+  # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  # SPDX-License-Identifier: MIT-0
+  #++
   #   require "rooibos/shortcuts"
   #   include Rooibos::Shortcuts
   #
@@ -25,6 +30,9 @@ module Rooibos
   #   Cmd.exit               # → Command.exit
   #   Cmd.sh("ls", :files)   # → Command.system("ls", :files)
   #   Cmd.map(child) { ... } # → Command.map(child) { ... }
+  #--
+  # SPDX-SnippetEnd
+  #++
   module Shortcuts
     # Short alias for +Command+.
     module Cmd
@@ -55,6 +63,11 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case message
     #   in Msg::Timer[envelope: :dismiss]
     #     [model.with(notification: nil), nil]
@@ -63,6 +76,9 @@ module Rooibos
     #   in Msg::Sh::Batch[status: 0, stdout:]
     #     [model.with(output: stdout), nil]
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     module Msg
       # Timer message type.
       # Alias for +Message::Timer+.

@@ -25,6 +25,11 @@ module Rooibos
     #
     # === Example: Notification dismissal
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def update(msg, model)
     #     case msg
     #     in :save_clicked
@@ -35,9 +40,17 @@ module Rooibos
     #       [model.with(notification: nil), nil]  # User navigated away
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     #
     # === Example: Animation loop
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   def update(msg, model)
     #     case msg
     #     in :start_animation
@@ -47,6 +60,9 @@ module Rooibos
     #       [model.with(frame:), Command.tick(0.1, :animate)]
     #     end
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     class Wait < Data.define(:seconds, :envelope)
       include Custom
       include Timed

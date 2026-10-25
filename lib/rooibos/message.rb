@@ -18,12 +18,20 @@ module Rooibos
     #
     # === Example
     #
+    #--
+    # SPDX-SnippetBegin
+    # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+    # SPDX-License-Identifier: MIT-0
+    #++
     #   case message
     #   when Rooibos::Message
     #     handle_command_response(message)
     #   when RatatuiRuby::Event::Key
     #     handle_key(message)
     #   end
+    #--
+    # SPDX-SnippetEnd
+    #++
     def self.===(other)
       other.class.name&.start_with?("Rooibos::Message::")
     end
@@ -46,8 +54,16 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   timer = Message::Timer.new(envelope: :tick, elapsed: 0.016)
       #   timer.to_sym # => :message_timer
+      #--
+      # SPDX-SnippetEnd
+      #++
       def to_sym
         :"message_#{deconstruct_keys(nil)[:type]}"
       end
@@ -58,9 +74,17 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   if message == :message_timer
       #     handle_tick(message)
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       def ==(other)
         case other
         when Symbol then to_sym == other
@@ -88,6 +112,11 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   class MyCustomMessage
       #     include Rooibos::Message::Predicates
       #   end
@@ -95,6 +124,9 @@ module Rooibos
       #   msg = MyCustomMessage.new
       #   msg.deconstruct_keys(nil) # => { type: :my_custom_message }
       #   msg.to_sym                # => :message_my_custom_message
+      #--
+      # SPDX-SnippetEnd
+      #++
       def deconstruct_keys(keys)
         class_name = self.class.name&.split("::")&.last
         type_name = if class_name

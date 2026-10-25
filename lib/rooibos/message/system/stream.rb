@@ -20,12 +20,20 @@ module Rooibos
       #
       # === Example
       #
+      #--
+      # SPDX-SnippetBegin
+      # SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+      # SPDX-License-Identifier: MIT-0
+      #++
       #   case msg
       #   in { type: :system_stream, envelope: :build, stream: :stdout, content: }
       #     model.with(log: model[:log] + content)
       #   in { type: :system_stream, envelope: :build, stream: :complete, status: 0 }
       #     model.with(success: true)
       #   end
+      #--
+      # SPDX-SnippetEnd
+      #++
       #
       Stream = Data.define(:envelope, :stream, :content, :status) do
         include Predicates

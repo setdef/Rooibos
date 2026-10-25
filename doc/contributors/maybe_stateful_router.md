@@ -17,6 +17,11 @@ This couples the Router to the parent's model structure.
 
 Make the Router stateful, holding child fragment models internally:
 
+<!-- SPDX-SnippetBegin -->
+<!--
+  SPDX-SnippetCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
+  SPDX-License-Identifier: MIT-0
+-->
 ```ruby
 module ClassMethods
   def route(prefix, to:)
@@ -27,6 +32,7 @@ module ClassMethods
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Pattern Symmetry
 
