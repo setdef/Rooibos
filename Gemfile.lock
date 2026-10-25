@@ -290,17 +290,13 @@ DEPENDENCIES
   debug (>= 1.0)
   faker (~> 3.5, >= 0)
   flog (= 4.8.0)
-  inch (~> 0.4)
   irb
   minitest (~> 5.16)
   minitest-mock
-  nokogiri
   rake (~> 13.0)
   ratatui_ruby-devtools (~> 0.2)
   rdoc (~> 7.0)
   rooibos!
-  rubocop (~> 1.21)
-  rubycritic (~> 4.11)
   steep
 
 CHECKSUMS
