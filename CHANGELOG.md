@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Type signatures and the `rooibos` executable took the library's license**: Rooibos is LGPL-3.0-or-later so your app can link it without sharing its own code. The RBS signatures in `sig/` and the `rooibos` executable took that license too, though apps never link them: signatures serve type checking, and you run the executable rather than require it. They now take the AGPL-3.0-or-later, like the project's tests and tooling. The library your app loads stays LGPL-3.0-or-later, and the apps `rooibos new` generates take no license from Rooibos.
+
 ### Fixed
 
 ### Removed
