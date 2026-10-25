@@ -140,11 +140,15 @@ module Rooibos
       # - Ghost methods via +method_missing+/+respond_to_missing?+
       # - Methods with optional arguments (only zero-arity detected)
       #
-      # @param keys [Array<Symbol>, nil] Limit output to specific keys for performance.
-      #   Pass +nil+ to include all keys.
-      # @return [Hash{Symbol => Object}] Deconstructed hash with +:type+ discriminator.
+      # [keys] Limits the hash to these keys, for performance. Pass +nil+ to
+      #        include all keys.
       #
-      # @example Pattern matching with Data.define command
+      # Returns the deconstructed hash, with a +:type+ discriminator.
+      #
+      # === Example
+      #
+      # Pattern matching with a Data.define command:
+      #
       #   case msg
       #   in { type: :http_response, envelope: :users, status: 200 }
       #     # handle success

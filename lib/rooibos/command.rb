@@ -411,8 +411,8 @@ module Rooibos
     # [command] Shell command string to execute.
     # [tag] Symbol or class to tag the result message.
     # [stream] If <tt>true</tt>, the runtime sends incremental stdout/stderr
-    #   messages as they arrive. If <tt>false</tt> (default), waits for
-    #   completion and sends a single message with all output.
+    #          messages as they arrive. If <tt>false</tt> (default), waits for
+    #          completion and sends a single message with all output.
     #
     # === Example (Batch Mode)
     #
@@ -637,7 +637,7 @@ module Rooibos
     # does not need coordinated results.
     #
     # [commands] One or more commands to run in parallel. Pass multiple
-    #   arguments or a single array.
+    #            arguments or a single array.
     #
     # === Example
     #
@@ -660,7 +660,7 @@ module Rooibos
     # and returns their results together in a single message.
     #
     # [commands] One or more commands to run in parallel. Pass multiple
-    #   arguments or a single array.
+    #            arguments or a single array.
     #
     # === Example
     #
