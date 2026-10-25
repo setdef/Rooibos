@@ -48,7 +48,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "concurrent-ruby", "~> 1.3"
   spec.add_dependency "concurrent-ruby-edge", "~> 0.7"
   spec.add_dependency "ostruct", "~> 0.6"
-  spec.add_development_dependency "rdoc", "~> 7.0"
+  spec.add_development_dependency "rdoc", "~> 8.1"
   spec.add_development_dependency "faker", "~> 3.5"
   spec.add_development_dependency "minitest-mock"
   spec.add_development_dependency "steep"
