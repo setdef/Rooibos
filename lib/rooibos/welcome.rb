@@ -187,8 +187,12 @@ module Rooibos
       def active_button = focused || hovered
     end
 
+    # Renders the welcome screen for the model.
     View = -> (model, _tui) { model.tree }
 
+    # Moves focus with Tab and Shift+Tab, highlights the button under the
+    # mouse, activates the chosen button with Enter or a left click, lays the
+    # buttons out again when the terminal resizes, and exits on Ctrl+C.
     Update = -> (message, model) {
       case message
       in _ if message.ctrl_c?
@@ -210,25 +214,26 @@ module Rooibos
       end
     }
 
+    # Lays out the buttons for the current terminal size, with none focused.
     Init = -> {
       viewport = RatatuiRuby.terminal_size
       areas = UI::ButtonAreas.new(website: nil, exit: nil).for_viewport(viewport.width, viewport.height)
       Ractor.make_shareable Model.new(button_areas: areas, focused: nil, hovered: nil)
     }
 
-    def self.handle_click(message, model)
+    def self.handle_click(message, model) # :nodoc:
       button = model.button_areas.button_at(message.x, message.y)
       activate_button(button, model)
     end
 
-    def self.handle_hover(message, model)
+    def self.handle_hover(message, model) # :nodoc:
       new_hovered = model.button_areas.button_at(message.x, message.y)
       return model if new_hovered == model.hovered
 
       model.with(hovered: new_hovered)
     end
 
-    def self.cycle_focus(model, direction)
+    def self.cycle_focus(model, direction) # :nodoc:
       order = UI::FOCUS_ORDER
       return model.with(focused: order.first) unless model.focused
 
@@ -243,7 +248,7 @@ module Rooibos
       model.with(focused: order[next_index])
     end
 
-    def self.activate_button(button, model)
+    def self.activate_button(button, model) # :nodoc:
       case button
       when :website then [model, Rooibos::Command.system("open 'https://www.rooibos.run'", :open_url)]
       when :exit then Rooibos::Command.exit

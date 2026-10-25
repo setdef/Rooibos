@@ -45,7 +45,7 @@ module Rooibos
     #       model.with(stats: JSON.parse(body))
     #     end
     #   end
-    class Batch < Data.define(:commands) do
+    class Batch < Data.define(:commands)
       include Custom
 
       class << self
@@ -62,7 +62,7 @@ module Rooibos
         #   Batch.new([cmd1, cmd2, cmd3])
         def new(*args)
           # DWIM: accept (cmd1, cmd2) or ([cmd1, cmd2])
-          commands = (args.size == 1 && args.first.is_a?(Array)) ? args.first : args
+          commands = (args.size == 1 && args.first.is_a?(Array)) ? args.first : args #: Array[Custom]
 
           if RatatuiRuby::Debug.enabled?
             commands.each do |cmd|
@@ -108,7 +108,6 @@ module Rooibos
         end
         [bubbles, remaining]
       end
-    end
     end
   end
 end

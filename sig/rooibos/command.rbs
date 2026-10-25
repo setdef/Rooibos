@@ -225,6 +225,9 @@ module Rooibos
     # Brand predicate for command identification.
     def rooibos_command?: () -> true
 
+    # Runs the command. Each class that includes Custom defines it.
+    def call: (Outlet out, Concurrent::Cancellation token) -> void
+
     # Cleanup time after cancellation is requested. In seconds.
     # Default: 0.1 seconds (100 milliseconds).
     def rooibos_cancellation_grace_period: () -> Float
@@ -334,6 +337,9 @@ module Rooibos
     def self.new: (*Custom | Array[Custom]) -> instance
 
     def call: (Outlet outlet, Concurrent::Cancellation token) -> void
+
+    # Splits bubbles from the commands that still need to run.
+    def extract_bubbles: () -> [Array[Custom], Custom?]
   end
 
   # Creates a parallel batch command.
