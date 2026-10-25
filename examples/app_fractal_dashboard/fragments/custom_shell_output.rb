@@ -2,7 +2,7 @@
 
 #--
 # SPDX-FileCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MIT-0
 #++
 
 require "rooibos"

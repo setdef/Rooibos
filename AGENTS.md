@@ -20,7 +20,7 @@ Description: Rooibos - part of the RatatuiRuby TUI framework ecosystem
 ### STRICT REQUIREMENTS
 
 - **Check Before Implementing:** FIRST check tests for existing coverage. If it works, say so and point to the test.
-- Every file MUST begin with an SPDX-compliant header. License by directory: `LGPL-3.0-or-later` for code apps link (`lib/`); `MIT-0` for examples (`examples/`) and their signatures (`sig/examples/`); `AGPL-3.0-or-later` for everything else, including tests, other signatures, tasks, and tooling (`test/`, `sig/`, `tasks/`, `bin/`, `exe/`); `CC-BY-SA-4.0` for documentation. `reuse annotate` can help you generate the header. **For Ruby files**, wrap SPDX comments in `#--` / `#++` to hide them from RDoc output.
+- Every file MUST begin with an SPDX-compliant header. License by directory: `LGPL-3.0-or-later` for code apps link (`lib/`); `MIT-0` for examples (`examples/`) and their signatures (`sig/examples/`), except that `examples/tutorial/` mirrors what `rooibos new` generates, so its files take no headers and `REUSE.toml` licenses them; `AGPL-3.0-or-later` for everything else, including tests, other signatures, tasks, and tooling (`test/`, `sig/`, `tasks/`, `bin/`, `exe/`); `CC-BY-SA-4.0` for documentation. `reuse annotate` can help you generate the header. **For Ruby files**, wrap SPDX comments in `#--` / `#++` to hide them from RDoc output.
 - Every line of Ruby MUST be covered by tests that would stand up to mutation testing.
   - Tests must be meaningful and verify specific behavior or rendering output; simply verifying that code "doesn't crash" is insufficient and unacceptable.
   - **Prefer snapshot tests** (`assert_snapshots`, plural) over manual assertions for UI output. Snapshots are self-documenting and easier to maintain.

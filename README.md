@@ -190,7 +190,7 @@ Want to help develop **rooibos**? Check out the [contribution guide](./CONTRIBUT
 
 **rooibos** is copyright 2026, Kerrick Long.
 
-The library is [LGPL-3.0-or-later](./LICENSES/LGPL-3.0-or-later.txt): you can use it in proprietary applications, but you must share changes you make to **rooibos** itself. Documentation snippets and widget examples are [MIT-0](./LICENSES/MIT-0.txt): copy and use them without attribution.
+The library is [LGPL-3.0-or-later](./LICENSES/LGPL-3.0-or-later.txt): you can use it in proprietary applications, but you must share changes you make to **rooibos** itself. Documentation snippets and examples are [MIT-0](./LICENSES/MIT-0.txt): copy and use them without attribution.
 
 Documentation is [CC-BY-SA-4.0](./LICENSES/CC-BY-SA-4.0.txt). Tests, type signatures, build tooling, and the `rooibos` executable are [AGPL-3.0-or-later](./LICENSES/AGPL-3.0-or-later.txt). See each file's SPDX comment for specifics.
 

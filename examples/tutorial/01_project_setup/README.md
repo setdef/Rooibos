@@ -1,9 +1,3 @@
-<!--
-SPDX-FileCopyrightText: 2026 Kerrick Long <me@kerricklong.com>
-
-SPDX-License-Identifier: CC-BY-SA-4.0
--->
-
 # FileBrowser
 
 TODO: Delete this and the text below, and describe your gem
